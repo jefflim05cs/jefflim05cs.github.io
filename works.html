@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="css/style.css?v=20261219f">
+  <link rel="stylesheet" href="css/style.css?v=20261219g">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -101,7 +101,8 @@
       <!-- ✏️ Projects shown as a list (.projects.list): one full-width row per project, artwork on the left.
            One <article> per project, with the full card text. data-seed drives the card's sigil
            (use the same seed as the home page card). Link to the project's page in work/ once it exists;
-           until then, show <p class="coming">More details coming soon</p>. -->
+           until then, show <p class="coming">More details coming soon</p>.
+           External links (store, Modrinth, website) go in .card-actions as a .card-cta button, bottom right. -->
       <div class="projects list">
         <article class="project reveal" data-seed="CYBERPUNK SQUAD BATTLER" data-tier="1" data-status="wip">
           <div class="project-plate">
@@ -141,7 +142,9 @@
             </ul>
             <ul class="tags"><li>Java</li><li>Fabric API</li></ul>
             <p class="coming">More details coming soon</p>
-            <p class="links"><a href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">Modrinth ↗</a></p>
+            <div class="card-actions">
+              <a class="btn btn-solid btn-sm card-cta" href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">View on Modrinth</a>
+            </div>
           </div>
         </article>
 
@@ -159,7 +162,10 @@
             <p>A local, offline PDF editor for personal document-editing workflows, built around on-device file handling so documents never need to be uploaded to a cloud service.</p>
             <p>Six tools: combine PDFs, images to PDF, split, edit pages (reorder, rotate, watermark, page numbers), PDF to images, and compress.</p>
             <ul class="tags"><li>Java</li></ul>
-            <p class="links"><a href="work/raxif.html">Learn more about the project →</a><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Website ↗</a></p>
+            <div class="card-actions">
+              <p class="links"><a href="work/raxif.html">Learn more about the project →</a></p>
+              <a class="btn btn-solid btn-sm card-cta" href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Visit website</a>
+            </div>
           </div>
         </article>
       </div>
@@ -184,7 +190,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/sigil.js?v=20261219f"></script>
-  <script src="js/main.js?v=20261219f"></script>
+  <script src="js/sigil.js?v=20261219g"></script>
+  <script src="js/main.js?v=20261219g"></script>
 </body>
 </html>
