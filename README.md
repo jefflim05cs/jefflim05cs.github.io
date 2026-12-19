@@ -6,7 +6,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 
 ## Structure
 - `index.html`: home page. Hero, short teaser cards for Selected work, Toolkit, Log and Contact
-- `works.html`: all projects, each with its full card text
+- `works.html`: all projects as a list, one row each with its full card text
 - `work/`: one page per project with the full write-up, e.g. `work/raxif.html`
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.

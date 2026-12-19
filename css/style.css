@@ -297,7 +297,8 @@ html.booting .boot, .boot.done {
 .project p { color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .tags li { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border: 1px solid var(--hairline); color: var(--text); }
-.links { margin-top: auto; padding-top: 8px; display: flex; gap: 22px; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.links a { white-space: nowrap; }
 .links a, .contact-links a {
   font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em;
   color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor;
@@ -447,6 +448,18 @@ html.booting .boot, .boot.done {
   color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor;
 }
 .section-link:hover { color: var(--text); }
+/* works.html: projects as a list, one full-width row each, artwork on the left */
+.projects.list { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.projects.list .project { flex-direction: row; }
+.projects.list .project-plate {
+  flex: 0 0 clamp(300px, 34%, 420px); height: auto; min-height: 250px;
+  border-bottom: 0; border-right: 1px solid var(--line);
+}
+.projects.list .project-body { padding: 28px 32px 30px; }
+/* Screenshots scale with the plate and sit below the project number */
+.projects.list .print { width: 60%; }
+.projects.list .print-back  { right: auto; left: 7%; top: auto; bottom: 56px; }
+.projects.list .print-front { right: 6%; top: auto; bottom: 22px; }
 /* Note on works.html cards whose project has no page yet */
 .coming { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted) !important; }
 .coming::before { content: '// '; color: var(--accent); }
@@ -564,6 +577,12 @@ html.booting .boot, .boot.done {
   .print-back  { right: 116px; top: 76px; }
   .print-front { right: 12px; top: 22px; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .projects.list .project { flex-direction: column; }
+  .projects.list .project-plate { flex: none; height: 170px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .projects.list .project-body { padding: 24px 26px 26px; }
+  .projects.list .print { width: 140px; }
+  .projects.list .print-back  { left: auto; right: 116px; top: 76px; bottom: auto; }
+  .projects.list .print-front { right: 12px; top: 22px; bottom: auto; }
 }
 
 /* 17. Reduced motion ------------------------------------------------------- */
