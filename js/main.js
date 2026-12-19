@@ -1,5 +1,6 @@
 /* ==========================================================================
-   main.js (v2): boot, sigils, honeycomb, theme, reveals
+   main.js (v2): boot, sigils, honeycomb, theme, reveals, screenshot viewer.
+   Animation flourishes (decode, tilt, count-up) live in motion.js.
    Shared by every page (index.html, works.html, work/*.html). Each part runs only
    if its elements are on the page, so a page includes just the parts it needs.
    ========================================================================== */
@@ -91,6 +92,7 @@
       var s = skills[i];
       var g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'cell ' + (s ? 'l' + s.level : 'empty'));
+      g.style.setProperty('--i', i); // order for the pop-in animation (motion layer)
       var p = document.createElementNS(NS, 'polygon');
       p.setAttribute('points', HexSigil.polyPoints(6, r - 3, 0, x, y));
       g.appendChild(p);

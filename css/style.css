@@ -2,6 +2,8 @@
    HEX//FILE portfolio v2 — style.css
    Palette: tan #AF9164 · cream #F7F3E3 · gray #B3B6B7 · oxblood #6F1A07 · brown #2B2118
    Tan and gray are decoration/fill colours only (too light for text on cream).
+   Look: a classified dossier. Plates are manila paper with grain and a faint grid,
+   and the whole page carries a light paper grain (section 19).
    Shared by every page: index.html, works.html and the project pages in work/.
    ========================================================================== */
 
@@ -23,8 +25,12 @@
   --accent: var(--oxblood);    /* text-safe accent */
   --accent-fill: var(--oxblood);
   --on-accent: var(--cream);
-  --plate: var(--gray);
+  --plate: #ECE0C0;             /* manila folder paper */
   --sigil: var(--oxblood);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: .22;
+  --grid: rgba(111, 26, 7, .07);
+  --glow: rgba(111, 26, 7, .13);
   --shadow: var(--brown);
 
   /* tiers */
@@ -54,6 +60,10 @@
   --on-accent: var(--cream);
   --plate: #3A2E24;
   --sigil: var(--tan);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97 0 0 0 0 .95 0 0 0 0 .89 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: .25;
+  --grid: rgba(247, 243, 227, .05);
+  --glow: rgba(175, 145, 100, .14);
   --shadow: #120D09;
 
   --t3: #7E8182;
@@ -267,7 +277,7 @@ html.booting .boot, .boot.done {
   border-bottom: 1px solid var(--line);
   transition: background-color .3s;
 }
-.project[data-tier="1"]:hover .project-plate { background: var(--tan); }
+.project[data-tier="1"]:hover .project-plate { background-color: var(--tan); }
 .project-no {
   position: absolute; left: 22px; top: 14px;
   font-family: var(--font-display); font-weight: 600; font-size: 54px; line-height: 1;
@@ -554,8 +564,12 @@ html.booting .boot, .boot.done {
 
 /* 15. FX ------------------------------------------------------------------- */
 
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.js .reveal.in { opacity: 1; transform: none; }
+.js .reveal {
+  --rd: calc(var(--i, 0) * 90ms);   /* stagger: motion.js numbers siblings with --i */
+  opacity: 0; translate: 0 18px;
+  transition: opacity .7s var(--ease) var(--rd), translate .7s var(--ease) var(--rd);
+}
+.js .reveal.in { opacity: 1; translate: none; }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 70;
@@ -624,7 +638,10 @@ html.booting .boot, .boot.done {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; translate: none; }
+  .js .section-head::after { transform: none; }
+  .js .redact::after { transform: scaleX(0); }
+  body::after { display: none; }
   .sigil.draw-in .ln, .sigil.pending .ln { stroke-dasharray: none; stroke-dashoffset: 0; }
   .sigil.draw-in .fade, .sigil.pending .fade { opacity: 1; }
   .sigil.unfinished .ln { stroke-dasharray: var(--frac, 1) 2 !important; stroke-dashoffset: 0 !important; }
@@ -645,3 +662,87 @@ html.booting .boot, .boot.done {
 .contact h2 { font-size: calc(clamp(44px, 7vw, 104px) * var(--display-scale)); letter-spacing: -.015em; }
 .project h3 { font-size: calc(30px * var(--display-scale)); }
 .statement, .email { font-style: normal; font-weight: 400; }
+
+/* 19. Dossier & motion ------------------------------------------------------ */
+/* Paper grain over the whole page (decoration only, never blocks clicks) */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 95; pointer-events: none;
+  background-image: var(--grain); background-size: 200px; opacity: var(--grain-opacity);
+}
+/* Manila plates: paper colour, grain and a faint grid */
+.plate-inner, .project-plate {
+  background-color: var(--plate);
+  background-image: var(--grain),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 200px, 24px 24px, 24px 24px;
+  background-blend-mode: soft-light, normal, normal;
+}
+/* Folder tab on the hero plate */
+.plate-inner::before {
+  content: 'CASE FILE 0x2A'; position: absolute; left: -1px; bottom: 100%;
+  padding: 5px 14px 4px; border: 1px solid var(--line); border-bottom: 0;
+  background: var(--plate); font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; color: var(--muted);
+}
+.plate { padding-top: 24px; }
+
+/* Section rules draw across as the heading arrives */
+.section-head { position: relative; border-bottom: 0; }
+.section-head::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--line); transform-origin: left;
+  transition: transform 1.1s var(--ease) .15s;
+}
+.js .section-head.reveal:not(.in)::after { transform: scaleX(0); }
+
+/* Redaction bar that lifts ("declassifies") once its line is on screen */
+.redact { position: relative; color: var(--text); }
+.redact::after {
+  content: ''; position: absolute; inset: -2px -4px; background: var(--text);
+  transform-origin: right; transition: transform .8s var(--ease) .9s;
+}
+.reveal.in .redact::after, html:not(.js) .redact::after { transform: scaleX(0); }
+
+/* Rubber stamp thumps onto the card when it arrives */
+.js .project.reveal.in .stamp { animation: stamp-in .5s cubic-bezier(.3, 1.5, .5, 1) .55s both; }
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-14deg) scale(1.9); }
+  to   { opacity: 1; transform: rotate(-5deg) scale(1); }
+}
+
+/* Project cards: 3D tilt toward the cursor, oxblood glow, artwork parallax (motion.js sets the vars) */
+.project { position: relative; }
+.js .project.reveal {
+  transition: opacity .7s var(--ease) var(--rd), translate .7s var(--ease) var(--rd),
+              transform .25s var(--ease), box-shadow .25s var(--ease), background-color .3s;
+}
+.project:hover, .js .project.reveal.in:hover {
+  transform: perspective(1100px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translate(-4px, -4px);
+}
+.project::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 65%);
+  opacity: 0; transition: opacity .3s;
+}
+.project:hover::after { opacity: 1; }
+.project-sigil, .icon-set, .print-set {
+  translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px);
+  transition: translate .3s var(--ease);
+}
+
+/* Living sigil: the hero plate / project logo leans toward the cursor */
+.plate-inner.leaning, .page-sigil.leaning, .page-logo img.leaning {
+  transform: perspective(900px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+}
+.page-logo:hover img.leaning { transform: perspective(900px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)) rotate(2deg); }
+.plate-inner { cursor: pointer; }
+.plate-inner.pulse .plate-sigil { animation: plate-pulse .7s var(--ease); }
+.plate-inner.pulse .crop { animation: crop-snap .7s var(--ease); }
+@keyframes plate-pulse { 35% { transform: scale(1.07) rotate(6deg); } }
+@keyframes crop-snap { 35% { translate: var(--cx, 0) var(--cy, 0); } }
+.crop.tl { --cx: 10px; --cy: 10px; } .crop.tr { --cx: -10px; --cy: 10px; }
+.crop.bl { --cx: 10px; --cy: -10px; } .crop.br { --cx: -10px; --cy: -10px; }
+
+/* Honeycomb cells pop in one after another (main.js numbers them with --i) */
+.js .honeycomb.reveal.in .cell { animation: cell-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms + .2s); }
+@keyframes cell-pop { from { opacity: 0; transform: scale(.3); } }

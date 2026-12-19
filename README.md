@@ -11,6 +11,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
+- `js/motion.js`: the motion layer, loaded after `main.js` on every page. Headings decode from hex, reveals arrive in sequence, numbers count up (`<span class="count" data-to="700">700</span>`), project cards tilt with a cursor glow, and the hero plate leans toward the cursor and pulses when clicked. All of it is skipped for visitors who ask for reduced motion.
 - `assets/`: résumé PDF and project images (`mods/`, `raxif/`, including the Raxif logo)
 - `licenses/`: font licenses (SIL Open Font License 1.1)
 
@@ -28,7 +29,9 @@ The header is repeated in every page: Home (`0x00`), Work, Toolkit, Log, Contact
 5. Update the page's `<title>`, description, canonical and link-preview (`og:` / `twitter:`) tags.
 
 ## Palette
-Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7`
+Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7` · Manila `#E3D7B8` (plates)
+
+The look is a classified dossier: manila plates with paper grain and a faint grid, a light grain over the whole page, a rubber stamp on work-in-progress cards, and a redaction bar (`<span class="redact">`) that lifts once its line is on screen.
 
 ## Type
 Archivo (expanded width for headlines) and Space Mono, both under the SIL Open Font License 1.1. See `licenses/`.
