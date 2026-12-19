@@ -1,5 +1,7 @@
 /* ==========================================================================
    main.js (v2): boot, sigils, honeycomb, theme, reveals
+   Shared by every page (index.html, works.html, work/*.html). Each part runs only
+   if its elements are on the page, so a page includes just the parts it needs.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,12 +12,18 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  $('#seedLabel').textContent = owner;
-  $('#year').textContent = new Date().getFullYear();
+  if ($('#seedLabel')) $('#seedLabel').textContent = owner;
+  if ($('#year')) $('#year').textContent = new Date().getFullYear();
 
   /* ---------- Sigils ---------- */
-  var heroSigil = HexSigil.create({ seed: owner, className: reduce ? '' : 'pending' });
-  $('#heroSigil').appendChild(heroSigil);
+  // Hero sigil: the owner's sigil on the home page, or a project's sigil on a
+  // project page (<div id="heroSigil" data-seed="...">). Inked when the page opens.
+  var heroSlot = $('#heroSigil');
+  var heroSigil = null;
+  if (heroSlot) {
+    heroSigil = HexSigil.create({ seed: heroSlot.getAttribute('data-seed') || owner, className: reduce ? '' : 'pending' });
+    heroSlot.appendChild(heroSigil);
+  }
 
   var lazySigils = [];
   $$('.project').forEach(function (card) {
@@ -35,19 +43,21 @@
     slot.appendChild(s);
     lazySigils.push(s);
   });
-  var contactSigil = HexSigil.create({ seed: owner + ' // CONTACT', detail: 'mini', className: reduce ? '' : 'pending' });
-  $('#contactSigil').appendChild(contactSigil);
-  lazySigils.push(contactSigil);
+  if ($('#contactSigil')) {
+    var contactSigil = HexSigil.create({ seed: owner + ' // CONTACT', detail: 'mini', className: reduce ? '' : 'pending' });
+    $('#contactSigil').appendChild(contactSigil);
+    lazySigils.push(contactSigil);
+  }
 
   function ink(svg) {
-    if (!svg.classList.contains('pending')) return;
+    if (!svg || !svg.classList.contains('pending')) return;
     svg.classList.remove('pending');
     svg.classList.add('draw-in');
   }
 
   /* ---------- Ticker: duplicate for a seamless loop ---------- */
   var track = $('#tickerTrack');
-  track.innerHTML += track.innerHTML;
+  if (track) track.innerHTML += track.innerHTML;
 
   /* ---------- Honeycomb ---------- */
   var NS = 'http://www.w3.org/2000/svg';
@@ -58,6 +68,7 @@
   var lastW = 0;
 
   function buildComb() {
+    if (!comb) return;
     var W = Math.round(comb.clientWidth);
     if (!W || Math.abs(W - lastW) < 8) return;
     lastW = W;
@@ -116,9 +127,11 @@
     comb.innerHTML = '';
     comb.appendChild(svg);
   }
-  buildComb();
-  if ('ResizeObserver' in window) new ResizeObserver(buildComb).observe(comb);
-  else window.addEventListener('resize', buildComb);
+  if (comb) {
+    buildComb();
+    if ('ResizeObserver' in window) new ResizeObserver(buildComb).observe(comb);
+    else window.addEventListener('resize', buildComb);
+  }
 
   /* ---------- Scroll reveals ---------- */
   var reveals = $$('.reveal');
@@ -146,7 +159,7 @@
   var boot = $('#boot');
   function enter() { ink(heroSigil); }
 
-  if (root.classList.contains('booting')) {
+  if (boot && root.classList.contains('booting')) {
     $('#bootSigil').appendChild(HexSigil.create({ seed: owner, className: 'draw-in' }));
     var lines = ['OPENING RECORD…', 'VERIFYING SEED…', 'RECORD OPEN'];
     var li = 0;
@@ -170,7 +183,8 @@
     boot.addEventListener('click', skip);
     window.addEventListener('keydown', function onKey() { window.removeEventListener('keydown', onKey); skip(); });
   } else {
-    boot.remove();
+    root.classList.remove('booting');
+    if (boot) boot.remove();
     enter();
   }
 

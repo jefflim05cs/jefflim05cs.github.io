@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All work · Jeff Lim’s Portfolio</title>
+  <meta name="description" content="Projects by Jeff Lim, Computer Science student at the University of Toronto Mississauga: games, offline-first tools and Minecraft mods.">
+  <meta name="theme-color" content="#F7F3E3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Link previews (LinkedIn, Discord, Slack, X, messaging apps). Social sites need absolute URLs. -->
+  <link rel="canonical" href="https://jefflim05cs.github.io/works.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeff Lim’s Portfolio">
+  <meta property="og:title" content="All work · Jeff Lim’s Portfolio">
+  <meta property="og:description" content="Projects by Jeff Lim, Computer Science student at the University of Toronto Mississauga: games, offline-first tools and Minecraft mods.">
+  <meta property="og:url" content="https://jefflim05cs.github.io/works.html">
+  <meta property="og:image" content="https://jefflim05cs.github.io/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeff Lim, Computer Science, UTM. Games, offline-first tools and Minecraft mods, built in Java.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All work · Jeff Lim’s Portfolio">
+  <meta name="twitter:description" content="Projects by Jeff Lim, Computer Science student at the University of Toronto Mississauga: games, offline-first tools and Minecraft mods.">
+  <meta name="twitter:image" content="https://jefflim05cs.github.io/og-image.png">
+
+  <script>
+    /* Theme + boot decided before first paint (no flash). The boot intro only runs
+       on pages whose <html> has data-intro (the home page). Same script on every page. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { var t = localStorage.getItem('hexfile-theme'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t); } catch (e) {}
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('hexfile-booted') === '1'; } catch (e) {}
+      if (d.hasAttribute('data-intro') && !reduce && !seen) d.classList.add('booting');
+
+      /* Safety net: if the page script fails or never finishes, skip the intro and
+         show all content instead of a stuck or blank page. main.js sets __siteReady. */
+      function bail() { d.classList.remove('booting'); d.classList.remove('js'); }
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        var scriptFailed = t && t.tagName === 'SCRIPT';
+        if (!window.__siteReady && (scriptFailed || t === window)) bail();
+      }, true);
+      setTimeout(function () { if (!window.__siteReady) bail(); }, 6000);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
+  <link rel="stylesheet" href="css/style.css?v=20261219b">
+</head>
+
+<!-- ✏️ data-owner seeds your personal sigil -->
+<body data-owner="JEFF LIM">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="Jeff Lim — home">
+      <svg class="monogram" viewBox="0 0 48 54" aria-hidden="true">
+        <polygon points="24,2 46,14.5 46,39.5 24,52 2,39.5 2,14.5"/>
+        <text x="24" y="32" text-anchor="middle">JL</text>
+      </svg>
+      <span class="brand-name">JEFF LIM</span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="works.html" aria-current="page"><small>0x01</small>Work</a>
+      <a href="index.html#toolkit"><small>0x02</small>Toolkit</a>
+      <a href="index.html#log"><small>0x03</small>Log</a>
+      <a href="#contact"><small>0x04</small>Contact</a>
+    </nav>
+    <div class="mast-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7"/><path d="M12 2v20l8.7-5V7z" class="fill"/></svg>
+        <span id="themeLabel">DARK</span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="assets/Jeff_Lim_Resume.pdf?v=20261119" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ WORKS INDEX ============ -->
+    <header class="page-head solo">
+      <div>
+        <p class="kicker reveal">FILE 0x2A <span class="sep">//</span> WORK</p>
+        <h1 class="reveal">All work<span class="dot">.</span></h1>
+        <p class="lede reveal">Every project I’ve built, in more detail than my résumé has room for.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Projects">
+      <!-- ✏️ One <article> per project, with the full card text. data-seed drives the card's sigil
+           (use the same seed as the home page card). Link to the project's page in work/ once it exists;
+           until then, show <p class="coming">More details coming soon</p>. -->
+      <div class="projects">
+        <article class="project reveal" data-seed="CYBERPUNK SQUAD BATTLER" data-tier="1" data-status="wip">
+          <div class="project-plate">
+            <span class="project-no">01</span>
+            <span class="stamp">In development</span>
+            <div class="project-sigil"></div>
+          </div>
+          <div class="project-body">
+            <h3>Cyberpunk Squad Battler</h3>
+            <p>An offline, single-player 2D cyberpunk RPG built around character recruitment, party progression and strategic turn-based battles.</p>
+            <p>Game logic is kept separate from the JavaFX interface, with local save persistence and a suite of 700+ passing JUnit 5 tests.</p>
+            <ul class="tags"><li>Java 21</li><li>JavaFX 21</li><li>Gradle</li><li>JUnit 5</li></ul>
+            <p class="status-line">Planned Steam release · December 2026</p>
+            <p class="coming">More details coming soon</p>
+          </div>
+        </article>
+
+        <article class="project reveal" data-seed="MINECRAFT MODS" data-tier="2">
+          <div class="project-plate">
+            <span class="project-no">02</span>
+            <!-- ✏️ Mod icons live in assets/mods/ -->
+            <div class="icon-set">
+              <img src="assets/mods/height-locked.webp" alt="Height Locked icon" width="256" height="256" loading="lazy">
+              <img src="assets/mods/outline-guard.webp" alt="Outline Guard icon" width="137" height="137" loading="lazy">
+              <img src="assets/mods/kleene-builds.webp" alt="Kleene Builds icon" width="256" height="256" loading="lazy">
+              <img src="assets/mods/crimson-waysync.webp" alt="Crimson WaySync icon" width="256" height="256" loading="lazy">
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>Minecraft Mods</h3>
+            <p>Four published Fabric mods for Minecraft, with 400+ downloads combined on Modrinth.</p>
+            <ul class="mod-list">
+              <li><b>Height Locked</b><span>Restricts mining to two block layers while a keybind is toggled.</span></li>
+              <li><b>Outline Guard</b><span>Prevents accidental vertical mining past your own outline markers while clearing an area.</span></li>
+              <li><b>Kleene Builds</b><span>Building assistance.</span></li>
+              <li><b>Crimson WaySync</b><span>Syncs shared minimap waypoints between players on a server, with Xaero’s Minimap and VoxelMap support.</span></li>
+            </ul>
+            <ul class="tags"><li>Java</li><li>Fabric API</li></ul>
+            <p class="coming">More details coming soon</p>
+            <p class="links"><a href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">Modrinth ↗</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal" data-seed="RAXIF PDF EDITOR" data-tier="3">
+          <div class="project-plate">
+            <span class="project-no">03</span>
+            <!-- ✏️ Screenshots live in assets/raxif/ -->
+            <div class="print-set">
+              <img class="print print-back" src="assets/raxif/home.webp" alt="Raxif home screen listing tools such as Combine PDF Files, Images to PDF, Split PDF and Edit PDF Pages" width="720" height="433" loading="lazy">
+              <img class="print print-front" src="assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images queued for conversion" width="720" height="482" loading="lazy">
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>Raxif PDF Editor</h3>
+            <p>A local, offline PDF editor for personal document-editing workflows, built around on-device file handling so documents never need to be uploaded to a cloud service.</p>
+            <p>Six tools: combine PDFs, images to PDF, split, edit pages (reorder, rotate, watermark, page numbers), PDF to images, and compress.</p>
+            <ul class="tags"><li>Java</li></ul>
+            <p class="links"><a href="work/raxif.html">Learn more about the project →</a><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Website ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CONTACT ============ -->
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <span class="section-no">0x04</span>
+        <h2>Let’s build something.</h2>
+        <a class="email" href="mailto:jefflim076@gmail.com">jefflim076@gmail.com</a>
+        <p class="contact-links">
+          <a href="https://github.com/jefflim05cs" target="_blank" rel="noopener">GitHub ↗</a><a href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">Modrinth ↗</a><a href="assets/Jeff_Lim_Resume.pdf?v=20261119" target="_blank" rel="noopener">Résumé ↗</a>
+        </p>
+      </div>
+      <div class="contact-sigil" id="contactSigil"></div>
+    </div>
+    <p class="colophon">Set in Archivo &amp; Space Mono. Every sigil on this page is generated from a seed. © <span id="year">2026</span> Jeff Lim</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/sigil.js?v=20261219b"></script>
+  <script src="js/main.js?v=20261219b"></script>
+</body>
+</html>

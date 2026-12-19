@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-intro>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,8 @@
   <meta name="twitter:image" content="https://jefflim05cs.github.io/og-image.png">
 
   <script>
-    /* Theme + boot decided before first paint (no flash). */
+    /* Theme + boot decided before first paint (no flash). The boot intro only runs
+       on pages whose <html> has data-intro (the home page). Same script on every page. */
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
@@ -38,7 +39,7 @@
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var seen = false;
       try { seen = sessionStorage.getItem('hexfile-booted') === '1'; } catch (e) {}
-      if (!reduce && !seen) d.classList.add('booting');
+      if (d.hasAttribute('data-intro') && !reduce && !seen) d.classList.add('booting');
 
       /* Safety net: if the page script fails or never finishes, skip the intro and
          show all content instead of a stuck or blank page. main.js sets __siteReady. */
@@ -56,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="css/style.css?v=20261219">
+  <link rel="stylesheet" href="css/style.css?v=20261219b">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -79,7 +80,7 @@
       <span class="brand-name">JEFF LIM</span>
     </a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#work"><small>0x01</small>Work</a>
+      <a href="works.html"><small>0x01</small>Work</a>
       <a href="#toolkit"><small>0x02</small>Toolkit</a>
       <a href="#log"><small>0x03</small>Log</a>
       <a href="#contact"><small>0x04</small>Contact</a>
@@ -131,10 +132,13 @@
       <header class="section-head reveal">
         <span class="section-no">0x01</span>
         <h2 id="work-h">Selected work</h2>
+        <span class="section-meta"><a class="section-link" href="works.html">All work →</a></span>
       </header>
 
-      <!-- ✏️ One <article> per project. data-seed drives the card's sigil.
-           For unfinished projects add data-status="wip" and a <span class="stamp"> in the plate. -->
+      <!-- ✏️ Short teaser cards. The full write-ups live on works.html and in work/.
+           One <article> per project. data-seed drives the card's sigil.
+           For unfinished projects add data-status="wip" and a <span class="stamp"> in the plate.
+           Add a "Learn more about the project" link once the project has its own page in work/. -->
       <div class="projects">
         <article class="project reveal" data-seed="CYBERPUNK SQUAD BATTLER" data-tier="1" data-status="wip">
           <div class="project-plate">
@@ -144,8 +148,7 @@
           </div>
           <div class="project-body">
             <h3>Cyberpunk Squad Battler</h3>
-            <p>An offline, single-player 2D cyberpunk RPG built around character recruitment, party progression and strategic turn-based battles.</p>
-            <p>Game logic is kept separate from the JavaFX interface, with local save persistence and a suite of 700+ passing JUnit 5 tests.</p>
+            <p>An offline, single-player 2D cyberpunk RPG with turn-based squad battles.</p>
             <ul class="tags"><li>Java 21</li><li>JavaFX 21</li><li>Gradle</li><li>JUnit 5</li></ul>
             <p class="status-line">Planned Steam release · December 2026</p>
           </div>
@@ -164,13 +167,7 @@
           </div>
           <div class="project-body">
             <h3>Minecraft Mods</h3>
-            <p>Four published Fabric mods for Minecraft, with 400+ downloads combined on Modrinth.</p>
-            <ul class="mod-list">
-              <li><b>Height Locked</b><span>Restricts mining to two block layers while a keybind is toggled.</span></li>
-              <li><b>Outline Guard</b><span>Prevents accidental vertical mining past your own outline markers while clearing an area.</span></li>
-              <li><b>Kleene Builds</b><span>Building assistance.</span></li>
-              <li><b>Crimson WaySync</b><span>Syncs shared minimap waypoints between players on a server, with Xaero’s Minimap and VoxelMap support.</span></li>
-            </ul>
+            <p>Four published Fabric mods, with 400+ downloads combined on Modrinth.</p>
             <ul class="tags"><li>Java</li><li>Fabric API</li></ul>
             <p class="links"><a href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">Modrinth ↗</a></p>
           </div>
@@ -187,10 +184,9 @@
           </div>
           <div class="project-body">
             <h3>Raxif PDF Editor</h3>
-            <p>A local, offline PDF editor for personal document-editing workflows, built around on-device file handling so documents never need to be uploaded to a cloud service.</p>
-            <p>Six tools: combine PDFs, images to PDF, split, edit pages (reorder, rotate, watermark, page numbers), PDF to images, and compress.</p>
+            <p>A local, offline PDF editor. Your documents never leave your device.</p>
             <ul class="tags"><li>Java</li></ul>
-            <p class="links"><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Website ↗</a></p>
+            <p class="links"><a href="work/raxif.html">Learn more about the project →</a></p>
           </div>
         </article>
       </div>
@@ -260,7 +256,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/sigil.js?v=20261119c"></script>
-  <script src="js/main.js?v=20261119c"></script>
+  <script src="js/sigil.js?v=20261219b"></script>
+  <script src="js/main.js?v=20261219b"></script>
 </body>
 </html>

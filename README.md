@@ -5,14 +5,25 @@ Personal portfolio of Jeff Lim, published with GitHub Pages at https://jefflim05
 A static site with no build step and no dependencies. Open `index.html` in a browser to run it locally.
 
 ## Structure
-- `index.html`: page content and sections
-- `css/style.css`: styles. The palette, fonts and spacing are tokens at the top of the file.
+- `index.html`: home page. Hero, short teaser cards for Selected work, Toolkit, Log and Contact
+- `works.html`: all projects, each with its full card text
+- `work/`: one page per project with the full write-up, e.g. `work/raxif.html`
+- `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
-- `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme
+- `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme. Shared by every page: each part only runs if its elements are on the page.
 - `assets/`: résumé PDF and project images (`mods/`, `raxif/`)
 - `licenses/`: font licenses (SIL Open Font License 1.1)
 
-When you change anything in `css/` or `js/`, bump the `?v=` code on its link in `index.html` so browsers fetch the new file.
+When you change anything in `css/` or `js/`, bump the `?v=` code on its links in every page (`index.html`, `works.html`, `work/*.html`) so browsers fetch the new file.
+
+The boot intro only plays on pages whose `<html>` tag has `data-intro` (the home page).
+
+## Adding a project page
+1. Copy `work/raxif.html` to `work/<project>.html` and replace the text, facts and screenshots. Keep the `../` at the start of paths.
+2. Set `data-seed` on the header sigil to the same seed as the project's card, so the sigils match.
+3. Put images in `assets/<project>/`.
+4. On the project's cards in `index.html` and `works.html`, add `<a href="work/<project>.html">Learn more about the project →</a>` to the card's `links` line, and remove its "More details coming soon" note from `works.html`.
+5. Update the page's `<title>`, description, canonical and link-preview (`og:` / `twitter:`) tags.
 
 ## Palette
 Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7`

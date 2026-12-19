@@ -2,6 +2,7 @@
    HEX//FILE portfolio v2 — style.css
    Palette: tan #AF9164 · cream #F7F3E3 · gray #B3B6B7 · oxblood #6F1A07 · brown #2B2118
    Tan and gray are decoration/fill colours only (too light for text on cream).
+   Shared by every page: index.html, works.html and the project pages in work/.
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
@@ -130,7 +131,7 @@ html.booting .boot, .boot.done {
   padding: 4px 0; border-bottom: 1px solid transparent;
 }
 .mainnav small { color: var(--accent); font-size: 10px; }
-.mainnav a:hover { border-bottom-color: var(--accent); }
+.mainnav a:hover, .mainnav a[aria-current="page"] { border-bottom-color: var(--accent); }
 
 .mast-actions { display: flex; align-items: center; gap: 10px; }
 .theme-toggle {
@@ -179,7 +180,7 @@ html.booting .boot, .boot.done {
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(56px, 9vw, 132px); line-height: .92; letter-spacing: -.025em;
 }
-.hero h1 .dot { color: var(--accent); }
+.hero h1 .dot, .page-head h1 .dot { color: var(--accent); }
 .statement {
   font-family: var(--font-display); font-style: italic; font-weight: 300;
   font-size: clamp(21px, 2.2vw, 28px); line-height: 1.35; max-width: 30ch;
@@ -419,9 +420,9 @@ html.booting .boot, .boot.done {
 .project:hover .print-back  { transform: rotate(-1deg) translate(-6px, -4px); }
 .project:hover .print-front { transform: rotate(1deg) translate(6px, 2px); }
 
-.mod-list { display: grid; gap: 6px; margin: 2px 0 2px; }
-.mod-list li { padding-left: 14px; position: relative; font-size: 15px; line-height: 1.45; }
-.mod-list li::before {
+.mod-list, .hex-list { display: grid; gap: 6px; margin: 2px 0 2px; }
+.mod-list li, .hex-list li { padding-left: 14px; position: relative; font-size: 15px; line-height: 1.45; }
+.mod-list li::before, .hex-list li::before {
   content: ''; position: absolute; left: 0; top: .5em; width: 7px; height: 8px;
   background: var(--accent);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -438,6 +439,68 @@ html.booting .boot, .boot.done {
 .sigil.unfinished .ln { stroke-dasharray: var(--frac, 1) 2; stroke-dashoffset: 0; }
 .sigil.unfinished.pending .ln,
 .sigil.unfinished.draw-in .ln { stroke-dasharray: var(--frac, 1) 2; stroke-dashoffset: var(--frac, 1); }
+
+/* 14. Works index & project pages ----------------------------------------- */
+/* "All work ->" link in the home page's Selected work heading */
+.section-link {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em;
+  color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor;
+}
+.section-link:hover { color: var(--text); }
+/* Note on works.html cards whose project has no page yet */
+.coming { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted) !important; }
+.coming::before { content: '// '; color: var(--accent); }
+
+/* Page header (works.html and project pages) */
+.page-head {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--gutter) 0;
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center;
+}
+.page-head.solo { grid-template-columns: minmax(0, 1fr); }
+.crumb {
+  display: inline-block; margin-bottom: 26px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent;
+}
+.crumb:hover { border-bottom-color: currentColor; }
+.page-head h1 {
+  margin: 14px 0 20px;
+  font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -.015em;
+  font-size: calc(clamp(44px, 7vw, 96px) * .74);
+}
+.lede { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 36ch; }
+.page-sigil { width: 100%; max-width: 360px; justify-self: end; color: var(--sigil); }
+
+/* Project facts: a ruled two-column list */
+.facts { margin: 30px 0 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); max-width: 560px; }
+.facts dt, .facts dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-right: 28px; padding-top: 13px; }
+.facts dd a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.facts dd a:hover { color: var(--text); }
+
+/* Long-form write-up */
+.prose { max-width: 760px; }
+.prose > section + section { margin-top: clamp(48px, 6vw, 72px); }
+.prose h2 {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  font-family: var(--font-display); font-weight: 600; font-stretch: 125%;
+  font-size: calc(clamp(28px, 3vw, 40px) * .74); line-height: 1.1;
+}
+.prose h2 small { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--accent); letter-spacing: .08em; }
+.prose p + p, .prose p + .hex-list, .prose .hex-list + p { margin-top: 14px; }
+.prose .hex-list li { font-size: 17px; }
+.prose > .links { margin-top: clamp(40px, 5vw, 60px); }
+
+/* Screenshots with captions */
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; max-width: var(--max); }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); box-shadow: 6px 6px 0 var(--shadow); background: #fff;
+}
+.shot figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.shot figcaption b { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .12em; color: var(--accent); margin-right: 8px; }
 
 /* 15. FX ------------------------------------------------------------------- */
 
@@ -470,6 +533,9 @@ html.booting .boot, .boot.done {
   .log-grid { grid-template-columns: 1fr; }
   .contact-inner { grid-template-columns: 1fr; }
   .contact-sigil { max-width: 220px; }
+  .page-head { grid-template-columns: 1fr; }
+  .page-sigil { justify-self: start; max-width: 220px; order: -1; }
+  .shots { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .masthead { flex-wrap: wrap; gap: 10px 16px; padding-top: 12px; padding-bottom: 10px; }
@@ -506,7 +572,7 @@ html.booting .boot, .boot.done {
   --display-stretch: 125%;      /* Archivo's width axis: 62%–125% */
   --display-scale: .74;         /* expanded letters run wide, so scale headlines down */
 }
-.hero h1, .section-head h2, .contact h2, .project h3, .timeline h3, .brand-name, .project-no {
+.hero h1, .section-head h2, .contact h2, .project h3, .timeline h3, .brand-name, .project-no, .page-head h1 {
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
 }
