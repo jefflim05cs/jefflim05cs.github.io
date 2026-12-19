@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="../css/style.css?v=20261219b">
+  <link rel="stylesheet" href="../css/style.css?v=20261219c">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -90,7 +90,9 @@
   <main id="top">
     <!-- ============ PROJECT PAGE ============
          ✏️ Template for a project page: copy this file to work/<project>.html and change the text.
-         The header sigil uses data-seed: keep it the same as the project's card. -->
+         The header shows the project's logo (.page-logo). For a project without a logo, use a sigil instead:
+         <div class="page-sigil reveal" id="heroSigil" data-seed="..." aria-hidden="true"></div>
+         with the same seed as the project's card. -->
     <header class="page-head">
       <div>
         <a class="crumb" href="../works.html">← All work</a>
@@ -105,7 +107,9 @@
           <dt>Get the app</dt><dd><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">raxif-pdfs.pages.dev ↗</a></dd>
         </dl>
       </div>
-      <div class="page-sigil reveal" id="heroSigil" data-seed="RAXIF PDF EDITOR" aria-hidden="true"></div>
+      <figure class="page-logo reveal">
+        <img src="../assets/raxif/logo.webp" alt="Raxif logo" width="512" height="512">
+      </figure>
     </header>
 
     <section class="section" aria-label="About the project">
@@ -171,7 +175,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../js/sigil.js?v=20261219b"></script>
-  <script src="../js/main.js?v=20261219b"></script>
+  <script src="../js/sigil.js?v=20261219c"></script>
+  <script src="../js/main.js?v=20261219c"></script>
 </body>
 </html>

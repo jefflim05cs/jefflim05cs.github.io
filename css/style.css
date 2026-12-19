@@ -471,6 +471,15 @@ html.booting .boot, .boot.done {
 }
 .lede { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 36ch; }
 .page-sigil { width: 100%; max-width: 360px; justify-self: end; color: var(--sigil); }
+/* Project logo on a white tile (stays visible in dark mode), laid on like the card prints */
+.page-logo { width: 100%; max-width: 320px; justify-self: end; }
+.page-logo img {
+  display: block; width: 100%; height: auto; padding: 8%;
+  background: #fff; border: 3px solid var(--cream); outline: 1px solid var(--line);
+  box-shadow: 8px 8px 0 var(--shadow);
+  transform: rotate(2deg); transition: transform .25s var(--ease);
+}
+.page-logo:hover img { transform: none; }
 
 /* Project facts: a ruled two-column list */
 .facts { margin: 30px 0 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); max-width: 560px; }
@@ -534,7 +543,8 @@ html.booting .boot, .boot.done {
   .contact-inner { grid-template-columns: 1fr; }
   .contact-sigil { max-width: 220px; }
   .page-head { grid-template-columns: 1fr; }
-  .page-sigil { justify-self: start; max-width: 220px; order: -1; }
+  .page-sigil, .page-logo { justify-self: start; max-width: 220px; order: -1; }
+  .page-logo { max-width: 180px; }
   .shots { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
