@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="../css/style.css?v=20261219j">
+  <link rel="stylesheet" href="../css/style.css?v=20261219k">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -135,24 +135,25 @@
 
         <section class="wide" aria-labelledby="shots-h">
           <h2 id="shots-h" class="reveal"><small>0x03</small>Screenshots</h2>
-          <!-- ✏️ One .shot per screenshot: the image at full size with its text beside it
-               (sides alternate; on small screens the text goes underneath). Images live in assets/raxif/.
-               They show at up to 720px wide, so screenshots 1440px wide or more stay sharp on high-resolution screens. -->
+          <!-- ✏️ One .shot per screenshot: the image across the full page width with its title and text underneath.
+               The link around each image opens it full size (main.js shows it over the page).
+               Images live in assets/raxif/. Use screenshots about 2000px wide so they stay sharp. -->
+          <p class="shots-hint reveal">Click a screenshot to see it full size.</p>
           <div class="shots">
             <figure class="shot reveal">
-              <img src="../assets/raxif/home.webp" alt="Raxif home screen listing tools such as Combine PDF Files, Images to PDF, Split PDF and Edit PDF Pages" width="720" height="433" loading="lazy">
+              <a class="zoom" href="../assets/raxif/home.webp"><img src="../assets/raxif/home.webp" alt="Raxif home screen listing all six tools: Combine PDF Files, Images to PDF, Split PDF, Edit PDF Pages, PDF to Images and Compress PDF" width="2000" height="1076" loading="lazy"></a>
               <figcaption>
                 <b>FIG. 1</b>
                 <h3>Home screen</h3>
-                <p>Every tool is one click away.</p>
+                <p>All six tools, one click away.</p>
               </figcaption>
             </figure>
             <figure class="shot reveal">
-              <img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images queued for conversion" width="720" height="482" loading="lazy">
+              <a class="zoom" href="../assets/raxif/images-to-pdf.webp"><img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images, Energy Canister.png and Loader.png, queued for conversion" width="2000" height="1077" loading="lazy"></a>
               <figcaption>
                 <b>FIG. 2</b>
                 <h3>Images to PDF</h3>
-                <p>Two images queued for conversion into a single PDF.</p>
+                <p>Two images queued for conversion into a single PDF. Drag rows to reorder them, or sort them by file name.</p>
               </figcaption>
             </figure>
           </div>
@@ -186,7 +187,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../js/sigil.js?v=20261219j"></script>
-  <script src="../js/main.js?v=20261219j"></script>
+  <script src="../js/sigil.js?v=20261219k"></script>
+  <script src="../js/main.js?v=20261219k"></script>
 </body>
 </html>

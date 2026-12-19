@@ -521,28 +521,36 @@ html.booting .boot, .boot.done {
 .prose p + p, .prose p + .hex-list, .prose .hex-list + p { margin-top: 14px; }
 .prose > .links { margin-top: clamp(40px, 5vw, 60px); }
 
-/* Screenshots: one per row at full size, text beside it (sides alternate).
+/* Screenshots: one per row across the full page width, title and text underneath.
    A .wide section breaks out of the .prose width to use the whole page. */
 .prose > .wide { width: calc(min(100vw, var(--max)) - 2 * var(--gutter)); }
+.prose .shots-hint { margin: -6px 0 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
 .shots { display: grid; gap: clamp(48px, 6vw, 80px); }
-.shot {
-  margin: 0;
-  display: grid; grid-template-columns: minmax(0, 720px) minmax(240px, 1fr);
-  gap: clamp(28px, 4vw, 56px); align-items: center;
-}
-.shot:nth-child(even) { grid-template-columns: minmax(240px, 1fr) minmax(0, 720px); }
-.shot:nth-child(even) img { order: 2; }
+.shot { margin: 0; }
+.shot .zoom { display: block; cursor: zoom-in; }
 .shot img {
   display: block; width: 100%; height: auto;
   border: 1px solid var(--line); box-shadow: 8px 8px 0 var(--shadow); background: #fff;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
+.shot .zoom:hover img { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--shadow); }
+.shot figcaption { margin-top: 26px; max-width: 760px; }
 .shot figcaption b { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; color: var(--accent); }
 .shot figcaption h3 {
-  margin: 10px 0 12px;
+  margin: 8px 0 10px;
   font-family: var(--font-display); font-weight: 600; font-stretch: 125%; line-height: 1.15;
   font-size: calc(clamp(24px, 2.4vw, 32px) * .74);
 }
 .shot figcaption p { color: var(--muted); }
+
+/* Full-size screenshot viewer (opened by main.js) */
+.lightbox {
+  max-width: 96vw; max-height: 96vh; padding: 0; border: 0; background: none; overflow: visible;
+  cursor: zoom-out;
+}
+.lightbox::backdrop { background: rgba(18, 13, 9, .88); }
+.lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; border: 3px solid var(--cream); background: #fff; }
+.lightbox p { margin-top: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--cream); text-align: center; }
 
 /* 15. FX ------------------------------------------------------------------- */
 
@@ -590,8 +598,6 @@ html.booting .boot, .boot.done {
   .page-head { grid-template-columns: 1fr; }
   .page-sigil, .page-logo { justify-self: start; max-width: 220px; order: -1; }
   .page-logo { max-width: 180px; }
-  .shot, .shot:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .shot:nth-child(even) img { order: 0; }
 }
 @media (max-width: 760px) {
   .mainnav a { font-size: 12px; }

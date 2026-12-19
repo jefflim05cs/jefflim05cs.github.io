@@ -204,6 +204,28 @@
     syncTheme();
   });
 
+  /* ---------- Screenshot viewer ----------
+     Links with class "zoom" (screenshots on project pages) open the image full size
+     over the page instead of leaving it. Click anywhere or press Esc to close. */
+  var lightbox = null;
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.zoom');
+    if (!link || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    if (!lightbox) {
+      lightbox = document.createElement('dialog');
+      lightbox.className = 'lightbox';
+      lightbox.innerHTML = '<img alt=""><p>Click anywhere or press Esc to close</p>';
+      lightbox.addEventListener('click', function () { lightbox.close(); });
+      document.body.appendChild(lightbox);
+    }
+    var thumb = link.querySelector('img');
+    var big = lightbox.querySelector('img');
+    big.src = link.getAttribute('href');
+    big.alt = thumb ? thumb.alt : '';
+    lightbox.showModal();
+  });
+
   /* ---------- Placeholder links ---------- */
   var toast = $('#toast'), toastTimer;
   document.addEventListener('click', function (e) {
