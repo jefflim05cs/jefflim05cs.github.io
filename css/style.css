@@ -194,6 +194,7 @@ html.booting .boot, .boot.done {
   animation: pulse 2.4s ease-in-out infinite;
 }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.cta .btn { font-weight: 700; }   /* hero buttons: bold labels */
 
 .plate { justify-self: end; width: 100%; max-width: 440px; }
 .plate-inner {
@@ -216,7 +217,7 @@ html.booting .boot, .boot.done {
 }
 .plate figcaption b { color: var(--text); font-weight: 500; }
 
-/* 7. City band + ticker ---------------------------------------------------- */
+/* 7. Ticker ---------------------------------------------------------------- */
 .ticker {
   overflow: hidden; white-space: nowrap;
   background: var(--ticker-bg); color: var(--cream);
