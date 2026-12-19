@@ -121,11 +121,11 @@ html.booting .boot, .boot.done {
 .monogram { width: 34px; height: 38px; }
 .monogram polygon { fill: var(--accent-fill); }
 .monogram text { fill: var(--on-accent); font-family: var(--font-mono); font-weight: 500; font-size: 15px; letter-spacing: .04em; }
-.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: .01em; }
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: .01em; white-space: nowrap; }
 
 .mainnav { display: flex; gap: 28px; margin-left: auto; }
 .mainnav a {
-  display: flex; align-items: baseline; gap: 7px;
+  display: flex; align-items: baseline; gap: 7px; white-space: nowrap;
   text-decoration: none;
   font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
   padding: 4px 0; border-bottom: 1px solid transparent;
@@ -554,6 +554,18 @@ html.booting .boot, .boot.done {
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* 16. Responsive ----------------------------------------------------------- */
+/* Nav (Home, Work, Toolkit, Log, Contact): drop the 0x numbers when space runs short,
+   then give the nav its own row under the brand */
+@media (max-width: 1000px) {
+  .mainnav { gap: 22px; }
+  .mainnav small { display: none; }
+}
+@media (max-width: 860px) {
+  .masthead { flex-wrap: wrap; gap: 10px 16px; padding-top: 12px; padding-bottom: 10px; }
+  .mainnav { order: 3; width: 100%; margin: 0; gap: 0; justify-content: space-between; }
+  .mast-actions { margin-left: auto; }
+  html { scroll-padding-top: 110px; }
+}
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; }
   .plate { justify-self: start; max-width: 380px; }
@@ -567,13 +579,9 @@ html.booting .boot, .boot.done {
   .shots { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .masthead { flex-wrap: wrap; gap: 10px 16px; padding-top: 12px; padding-bottom: 10px; }
-  .mainnav { order: 3; width: 100%; margin: 0; gap: 0; justify-content: space-between; }
   .mainnav a { font-size: 12px; }
-  .mast-actions { margin-left: auto; }
   .mast-actions .btn { display: none; }
   .brand-name { font-size: 17px; }
-  html { scroll-padding-top: 110px; }
   .section-meta { margin-left: 0; width: 100%; }
   .project-plate { height: 170px; }
   .project-sigil { width: 230px; }
