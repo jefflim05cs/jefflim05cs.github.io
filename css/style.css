@@ -469,27 +469,28 @@ html.booting .boot, .boot.done {
   font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -.015em;
   font-size: calc(clamp(44px, 7vw, 96px) * .74);
 }
-.lede { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 36ch; }
+.lede { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 46ch; }
 .page-sigil { width: 100%; max-width: 360px; justify-self: end; color: var(--sigil); }
-/* Project logo on a white tile (stays visible in dark mode), laid on like the card prints */
+/* Project logo on a white tile (stays visible in dark mode). Sits straight; tilts slightly on hover like the card prints */
 .page-logo { width: 100%; max-width: 320px; justify-self: end; }
 .page-logo img {
   display: block; width: 100%; height: auto; padding: 8%;
   background: #fff; border: 3px solid var(--cream); outline: 1px solid var(--line);
   box-shadow: 8px 8px 0 var(--shadow);
-  transform: rotate(2deg); transition: transform .25s var(--ease);
+  transition: transform .25s var(--ease);
 }
-.page-logo:hover img { transform: none; }
+.page-logo:hover img { transform: rotate(2deg); }
 
 /* Project facts: a ruled two-column list */
-.facts { margin: 30px 0 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); max-width: 560px; }
+.facts { margin: 30px 0 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); max-width: 720px; }
 .facts dt, .facts dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
 .facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-right: 28px; padding-top: 13px; }
 .facts dd a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
 .facts dd a:hover { color: var(--text); }
 
-/* Long-form write-up */
-.prose { max-width: 760px; }
+/* Long-form write-up: wide enough to fill the page, capped so lines stay readable (~90 characters) */
+.prose { max-width: 980px; }
+.prose p, .prose .hex-list li { font-size: 18px; line-height: 1.6; }
 .prose > section + section { margin-top: clamp(48px, 6vw, 72px); }
 .prose h2 {
   display: flex; align-items: baseline; gap: 14px;
@@ -499,7 +500,6 @@ html.booting .boot, .boot.done {
 }
 .prose h2 small { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--accent); letter-spacing: .08em; }
 .prose p + p, .prose p + .hex-list, .prose .hex-list + p { margin-top: 14px; }
-.prose .hex-list li { font-size: 17px; }
 .prose > .links { margin-top: clamp(40px, 5vw, 60px); }
 
 /* Screenshots with captions */
