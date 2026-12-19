@@ -792,3 +792,31 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
 /* pointer left the window */
 .cursor.is-hidden { opacity: 0; }
 .cursor { transition: opacity .2s; }
+
+/* Custom scrollbar: a ruler-marked track and a square oxblood thumb with grip lines.
+   Chrome, Edge and Safari use the ::-webkit-scrollbar parts; Firefox only supports
+   colours and width, so it gets the standard properties instead (Chrome ignores the
+   ::-webkit parts when scrollbar-color is set, hence the @supports guard). */
+:root { --sb-track: var(--bg); --sb-thumb: var(--oxblood); --sb-thumb-hover: var(--brown); --sb-grip: rgba(247, 243, 227, .55); --sb-tick: rgba(43, 33, 24, .16); }
+:root[data-theme="dark"] { --sb-thumb: var(--tan); --sb-thumb-hover: var(--cream); --sb-grip: rgba(43, 33, 24, .55); --sb-tick: rgba(247, 243, 227, .12); }
+::-webkit-scrollbar { width: 13px; height: 13px; }
+::-webkit-scrollbar-track {
+  background-color: var(--sb-track);
+  background-image: repeating-linear-gradient(to bottom, var(--sb-tick) 0 1px, transparent 1px 24px);
+  background-size: 5px 100%; background-repeat: no-repeat; background-position: right 0 top 0;
+  border-left: 1px solid var(--line);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--sb-thumb);
+  background-image: linear-gradient(var(--sb-grip), var(--sb-grip)), linear-gradient(var(--sb-grip), var(--sb-grip)), linear-gradient(var(--sb-grip), var(--sb-grip));
+  background-size: 5px 1px; background-repeat: no-repeat;
+  background-position: center calc(50% - 4px), center 50%, center calc(50% + 4px);
+  border: 3px solid var(--sb-track); border-left-width: 3px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--sb-thumb-hover); }
+::-webkit-scrollbar-corner { background: var(--sb-track); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+}
+

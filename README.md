@@ -31,7 +31,7 @@ The header is repeated in every page: Home (`0x00`), Work, Toolkit, Log, Contact
 ## Palette
 Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7` · Manila `#E3D7B8` (plates)
 
-The look is a classified dossier: manila plates with paper grain and a faint grid, a light grain over the whole page, a rubber stamp on work-in-progress cards, and a redaction bar (`<span class="redact">`) that lifts once its line is on screen.
+The look is a classified dossier: manila plates with paper grain and a faint grid, a light grain over the whole page, a ruler-marked scrollbar with an oxblood thumb (end of `css/style.css`), a rubber stamp on work-in-progress cards, and a redaction bar (`<span class="redact">`) that lifts once its line is on screen.
 
 ## Type
 Archivo (expanded width for headlines) and Space Mono, both under the SIL Open Font License 1.1. See `licenses/`.
