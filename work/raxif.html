@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="../css/style.css?v=20261219i">
+  <link rel="stylesheet" href="../css/style.css?v=20261219j">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -133,17 +133,27 @@
           </ul>
         </section>
 
-        <section class="reveal" aria-labelledby="shots-h">
-          <h2 id="shots-h"><small>0x03</small>Screenshots</h2>
-          <!-- ✏️ Images live in assets/raxif/ -->
+        <section class="wide" aria-labelledby="shots-h">
+          <h2 id="shots-h" class="reveal"><small>0x03</small>Screenshots</h2>
+          <!-- ✏️ One .shot per screenshot: the image at full size with its text beside it
+               (sides alternate; on small screens the text goes underneath). Images live in assets/raxif/.
+               They show at up to 720px wide, so screenshots 1440px wide or more stay sharp on high-resolution screens. -->
           <div class="shots">
-            <figure class="shot">
+            <figure class="shot reveal">
               <img src="../assets/raxif/home.webp" alt="Raxif home screen listing tools such as Combine PDF Files, Images to PDF, Split PDF and Edit PDF Pages" width="720" height="433" loading="lazy">
-              <figcaption><b>FIG. 1</b>The home screen, with every tool one click away.</figcaption>
+              <figcaption>
+                <b>FIG. 1</b>
+                <h3>Home screen</h3>
+                <p>Every tool is one click away.</p>
+              </figcaption>
             </figure>
-            <figure class="shot">
+            <figure class="shot reveal">
               <img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images queued for conversion" width="720" height="482" loading="lazy">
-              <figcaption><b>FIG. 2</b>Images to PDF, with two images queued for conversion.</figcaption>
+              <figcaption>
+                <b>FIG. 2</b>
+                <h3>Images to PDF</h3>
+                <p>Two images queued for conversion into a single PDF.</p>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -176,7 +186,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../js/sigil.js?v=20261219i"></script>
-  <script src="../js/main.js?v=20261219i"></script>
+  <script src="../js/sigil.js?v=20261219j"></script>
+  <script src="../js/main.js?v=20261219j"></script>
 </body>
 </html>

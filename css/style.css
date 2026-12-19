@@ -521,14 +521,28 @@ html.booting .boot, .boot.done {
 .prose p + p, .prose p + .hex-list, .prose .hex-list + p { margin-top: 14px; }
 .prose > .links { margin-top: clamp(40px, 5vw, 60px); }
 
-/* Screenshots with captions */
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; max-width: var(--max); }
+/* Screenshots: one per row at full size, text beside it (sides alternate).
+   A .wide section breaks out of the .prose width to use the whole page. */
+.prose > .wide { width: calc(min(100vw, var(--max)) - 2 * var(--gutter)); }
+.shots { display: grid; gap: clamp(48px, 6vw, 80px); }
+.shot {
+  margin: 0;
+  display: grid; grid-template-columns: minmax(0, 720px) minmax(240px, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: center;
+}
+.shot:nth-child(even) { grid-template-columns: minmax(240px, 1fr) minmax(0, 720px); }
+.shot:nth-child(even) img { order: 2; }
 .shot img {
   display: block; width: 100%; height: auto;
-  border: 1px solid var(--line); box-shadow: 6px 6px 0 var(--shadow); background: #fff;
+  border: 1px solid var(--line); box-shadow: 8px 8px 0 var(--shadow); background: #fff;
 }
-.shot figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); }
-.shot figcaption b { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .12em; color: var(--accent); margin-right: 8px; }
+.shot figcaption b { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; color: var(--accent); }
+.shot figcaption h3 {
+  margin: 10px 0 12px;
+  font-family: var(--font-display); font-weight: 600; font-stretch: 125%; line-height: 1.15;
+  font-size: calc(clamp(24px, 2.4vw, 32px) * .74);
+}
+.shot figcaption p { color: var(--muted); }
 
 /* 15. FX ------------------------------------------------------------------- */
 
@@ -576,7 +590,8 @@ html.booting .boot, .boot.done {
   .page-head { grid-template-columns: 1fr; }
   .page-sigil, .page-logo { justify-self: start; max-width: 220px; order: -1; }
   .page-logo { max-width: 180px; }
-  .shots { grid-template-columns: 1fr; }
+  .shot, .shot:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shot:nth-child(even) img { order: 0; }
 }
 @media (max-width: 760px) {
   .mainnav a { font-size: 12px; }

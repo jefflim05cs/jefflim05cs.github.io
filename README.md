@@ -21,7 +21,7 @@ The boot intro only plays on pages whose `<html>` tag has `data-intro` (the home
 The header is repeated in every page: Home (`0x00`), Work, Toolkit, Log, Contact. The `0x` numbers match the home page's section numbers, and `aria-current="page"` underlines the tab for the page you're on (Work on `works.html` and the project pages). If you change the header, change it in every page.
 
 ## Adding a project page
-1. Copy `work/raxif.html` to `work/<project>.html` and replace the text, facts and screenshots. Keep the `../` at the start of paths.
+1. Copy `work/raxif.html` to `work/<project>.html` and replace the text, facts and screenshots. Keep the `../` at the start of paths. Each screenshot is a `.shot`: the image at full size (up to 720px wide) with a title and text beside it. Screenshots 1440px wide or more stay sharp on high-resolution screens.
 2. In the header, show the project's logo (`page-logo`, like `assets/raxif/logo.webp`). For a project without a logo, use a sigil instead: the comment at the top of `work/raxif.html` has the markup. Give it the same `data-seed` as the project's card so the sigils match.
 3. Put images in `assets/<project>/`, as WebP.
 4. On the project's cards in `index.html` and `works.html`, add `<a href="work/<project>.html">Learn more about the project →</a>` to the card's `links` line, and remove its "More details coming soon" note from `works.html`. On `works.html`, links to the project itself (website, store, Modrinth) are an icon-only button in the card's `card-actions` footer, bottom right. Copy an existing one and change its `href`, `aria-label` and `title`.
