@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="css/style.css?v=20261219g">
+  <link rel="stylesheet" href="css/style.css?v=20261219h">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -102,7 +102,8 @@
            One <article> per project, with the full card text. data-seed drives the card's sigil
            (use the same seed as the home page card). Link to the project's page in work/ once it exists;
            until then, show <p class="coming">More details coming soon</p>.
-           External links (store, Modrinth, website) go in .card-actions as a .card-cta button, bottom right. -->
+           External links (store, Modrinth, website) go in .card-actions as a .card-cta button, bottom right:
+           an icon-only button with the open-link icon; aria-label and title name where it goes. -->
       <div class="projects list">
         <article class="project reveal" data-seed="CYBERPUNK SQUAD BATTLER" data-tier="1" data-status="wip">
           <div class="project-plate">
@@ -143,7 +144,7 @@
             <ul class="tags"><li>Java</li><li>Fabric API</li></ul>
             <p class="coming">More details coming soon</p>
             <div class="card-actions">
-              <a class="btn btn-solid btn-sm card-cta" href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener">View on Modrinth</a>
+              <a class="btn btn-solid btn-sm card-cta" href="https://modrinth.com/user/CSClub05" target="_blank" rel="noopener" aria-label="View on Modrinth" title="View on Modrinth"><svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
             </div>
           </div>
         </article>
@@ -164,7 +165,7 @@
             <ul class="tags"><li>Java</li></ul>
             <div class="card-actions">
               <p class="links"><a href="work/raxif.html">Learn more about the project →</a></p>
-              <a class="btn btn-solid btn-sm card-cta" href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Visit website</a>
+              <a class="btn btn-solid btn-sm card-cta" href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener" aria-label="Visit website" title="Visit website"><svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
             </div>
           </div>
         </article>
@@ -190,7 +191,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/sigil.js?v=20261219g"></script>
-  <script src="js/main.js?v=20261219g"></script>
+  <script src="js/sigil.js?v=20261219h"></script>
+  <script src="js/main.js?v=20261219h"></script>
 </body>
 </html>

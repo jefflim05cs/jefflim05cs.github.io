@@ -463,7 +463,9 @@ html.booting .boot, .boot.done {
 /* works.html: card footer. "Learn more" link on the left, a button to the project itself on the right */
 .card-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .card-actions .links { margin-top: 0; padding-top: 0; }
-.card-cta { margin-left: auto; font-weight: 700; }
+.card-cta { margin-left: auto; padding: 9px 24px; }
+/* "Open externally" icon (box with an arrow leaving it) */
+.ext-icon { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 /* Note on works.html cards whose project has no page yet */
 .coming { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted) !important; }
 .coming::before { content: '// '; color: var(--accent); }

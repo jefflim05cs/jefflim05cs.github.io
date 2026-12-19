@@ -22,7 +22,7 @@ The boot intro only plays on pages whose `<html>` tag has `data-intro` (the home
 1. Copy `work/raxif.html` to `work/<project>.html` and replace the text, facts and screenshots. Keep the `../` at the start of paths.
 2. In the header, show the project's logo (`page-logo`, like `assets/raxif/logo.webp`). For a project without a logo, use a sigil instead: the comment at the top of `work/raxif.html` has the markup. Give it the same `data-seed` as the project's card so the sigils match.
 3. Put images in `assets/<project>/`, as WebP.
-4. On the project's cards in `index.html` and `works.html`, add `<a href="work/<project>.html">Learn more about the project →</a>` to the card's `links` line, and remove its "More details coming soon" note from `works.html`. On `works.html`, links to the project itself (website, store, Modrinth) are a button in the card's `card-actions` footer, bottom right.
+4. On the project's cards in `index.html` and `works.html`, add `<a href="work/<project>.html">Learn more about the project →</a>` to the card's `links` line, and remove its "More details coming soon" note from `works.html`. On `works.html`, links to the project itself (website, store, Modrinth) are an icon-only button in the card's `card-actions` footer, bottom right. Copy an existing one and change its `href`, `aria-label` and `title`.
 5. Update the page's `<title>`, description, canonical and link-preview (`og:` / `twitter:`) tags.
 
 ## Palette
