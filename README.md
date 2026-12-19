@@ -11,7 +11,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
-- `js/motion.js`: the motion layer, loaded after `main.js` on every page. Headings decode from hex, reveals arrive in sequence, numbers count up (`<span class="count" data-to="700">700</span>`), project cards tilt with a cursor glow, and the hero plate leans toward the cursor and pulses when clicked. All of it is skipped for visitors who ask for reduced motion.
+- `js/motion.js`: the motion layer, loaded after `main.js` on every page. Headings decode from hex, reveals arrive in sequence, numbers count up (`<span class="count" data-to="700">700</span>`), project cards tilt with a cursor glow, the hero plate leans toward the cursor and pulses when clicked, and a custom hex cursor (dot plus trailing ring) reacts to links, text and clicks, with short labels such as OPEN and ENLARGE. The cursor only appears on mouse and trackpad devices. All of it is skipped for visitors who ask for reduced motion.
 - `assets/`: résumé PDF and project images (`mods/`, `raxif/`, including the Raxif logo)
 - `licenses/`: font licenses (SIL Open Font License 1.1)
 

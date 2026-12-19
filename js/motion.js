@@ -5,6 +5,7 @@
    - Count-up numbers: <span class="count" data-to="700">700</span>
    - Card tilt, cursor glow and artwork parallax on project cards
    - Living sigil: the hero plate tilts toward the cursor and pulses on click
+   - Custom cursor: hex dot + trailing hex ring, with hover, text, press and label states
    Everything here is skipped when the visitor asks for reduced motion.
    Each part only runs if its elements are on the page.
    ========================================================================== */
@@ -156,6 +157,67 @@
       else running = false;
     };
     tiltEl.classList.add('leaning');
+  }
+
+  /* ---------- Custom cursor ----------
+     A hex dot that sits exactly on the pointer and a hex ring that trails it.
+     States (classes on .cursor): is-link (over something clickable), is-text (over
+     readable text), is-down (mouse pressed), on-dark (over the dark footer/ticker),
+     is-hidden (pointer left the window). A short label names some targets. */
+  if (finePointer) {
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor is-hidden';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML =
+      '<span class="cursor-ring"><svg viewBox="0 0 40 46"><polygon class="halo" points="20,2 38,12.5 38,33.5 20,44 2,33.5 2,12.5"/>' +
+      '<polygon points="20,2 38,12.5 38,33.5 20,44 2,33.5 2,12.5"/></svg>' +
+      '<span class="cursor-label"></span></span><span class="cursor-dot"></span>';
+    document.body.appendChild(cursor);
+    root.classList.add('has-cursor');
+    var dot = cursor.querySelector('.cursor-dot');
+    var ring = cursor.querySelector('.cursor-ring');
+    var label = cursor.querySelector('.cursor-label');
+    var pos = { x: -100, y: -100 }, trail = { x: -100, y: -100 }, moving = false;
+
+    var LINK = 'a, button, [role="button"], .plate-inner, select, label';
+    var TEXT = 'p, li, h1, h2, h3, dd, figcaption, blockquote';
+    function labelFor(el) {
+      if (!el) return '';
+      if (el.matches('a.zoom')) return 'ENLARGE';
+      if (el.matches('.plate-inner')) return 'PULSE';
+      if (el.matches('a[target="_blank"]')) return 'OPEN';
+      return '';
+    }
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target;
+      var link = t.closest(LINK);
+      cursor.classList.toggle('is-link', !!link);
+      cursor.classList.toggle('is-text', !link && !!t.closest(TEXT));
+      cursor.classList.toggle('on-dark', !!t.closest('.contact, .ticker'));
+      var text = labelFor(link);
+      label.textContent = text;
+      cursor.classList.toggle('has-label', !!text);
+    });
+    window.addEventListener('pointermove', function (e) {
+      pos.x = e.clientX; pos.y = e.clientY;
+      dot.style.transform = 'translate3d(' + pos.x + 'px,' + pos.y + 'px,0)';
+      if (cursor.classList.contains('is-hidden')) {
+        trail.x = pos.x; trail.y = pos.y;
+        cursor.classList.remove('is-hidden');
+      }
+      if (!moving) { moving = true; requestAnimationFrame(follow); }
+    });
+    function follow() {
+      trail.x += (pos.x - trail.x) * 0.2;
+      trail.y += (pos.y - trail.y) * 0.2;
+      ring.style.transform = 'translate3d(' + trail.x.toFixed(1) + 'px,' + trail.y.toFixed(1) + 'px,0)';
+      if (Math.abs(pos.x - trail.x) + Math.abs(pos.y - trail.y) > 0.1) requestAnimationFrame(follow);
+      else moving = false;
+    }
+    document.addEventListener('pointerdown', function () { cursor.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); });
+    document.documentElement.addEventListener('mouseleave', function () { cursor.classList.add('is-hidden'); });
+    window.addEventListener('blur', function () { cursor.classList.add('is-hidden'); });
   }
 
   var heroPlate = document.querySelector('.plate-inner');

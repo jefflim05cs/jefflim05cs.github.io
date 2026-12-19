@@ -746,3 +746,49 @@ body::after {
 /* Honeycomb cells pop in one after another (main.js numbers them with --i) */
 .js .honeycomb.reveal.in .cell { animation: cell-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms + .2s); }
 @keyframes cell-pop { from { opacity: 0; transform: scale(.3); } }
+
+/* Custom cursor (built by motion.js on mouse/trackpad devices; the normal cursor stays
+   for touch, keyboard-only use and reduced motion) */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor:has(dialog[open]) .cursor { display: none; }            /* the full-size viewer keeps a normal cursor */
+html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
+.cursor { --c: var(--accent-fill); --halo: var(--cream); position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+:root[data-theme="dark"] .cursor, .cursor.on-dark { --c: var(--tan); --halo: var(--brown); }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; will-change: transform; }
+.cursor-dot::before {
+  content: ''; position: absolute; left: -4px; top: -4.5px; width: 8px; height: 9px;
+  background: var(--c);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: transform .2s var(--ease), width .2s var(--ease), height .2s var(--ease), left .2s, top .2s, clip-path .2s;
+}
+.cursor-ring svg {
+  position: absolute; left: -16px; top: -18px; width: 32px; height: 36px; overflow: visible;
+  transition: transform .3s var(--ease);
+}
+.cursor-ring polygon {
+  fill: var(--c); fill-opacity: 0; stroke: var(--c); stroke-width: 1.6;
+  transition: fill-opacity .25s;
+}
+/* thin halo under the ring so it stays visible on dark buttons and busy artwork */
+.cursor-ring polygon.halo { fill: none; stroke: var(--halo); stroke-width: 4; stroke-opacity: .85; }
+.cursor-label {
+  position: absolute; left: 24px; top: 14px; padding: 3px 7px 2px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; white-space: nowrap;
+  background: var(--c); color: var(--cream);
+  opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s var(--ease);
+}
+:root[data-theme="dark"] .cursor-label, .cursor.on-dark .cursor-label { color: var(--brown); }
+.cursor.has-label .cursor-label { opacity: 1; transform: none; }
+/* over something clickable: ring grows, turns and fills; dot shrinks */
+.cursor.is-link .cursor-ring svg { transform: scale(1.55) rotate(30deg); }
+.cursor.is-link .cursor-ring polygon:not(.halo) { fill-opacity: .14; }
+.cursor.is-link .cursor-dot::before { transform: scale(.5); }
+/* over readable text: the dot becomes a text bar, the ring steps back */
+.cursor.is-text .cursor-dot::before { width: 2px; height: 20px; left: -1px; top: -10px; clip-path: inset(0); }
+.cursor.is-text .cursor-ring svg { transform: scale(.6); opacity: .35; }
+/* pressed */
+.cursor.is-down .cursor-ring svg { transform: scale(.8) rotate(30deg); }
+.cursor.is-link.is-down .cursor-ring svg { transform: scale(1.25) rotate(60deg); }
+/* pointer left the window */
+.cursor.is-hidden { opacity: 0; }
+.cursor { transition: opacity .2s; }
