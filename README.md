@@ -21,7 +21,7 @@ The boot intro only plays on pages whose `<html>` tag has `data-intro` (the home
 
 The header is repeated in every page: Home (`0x00`), Work, Toolkit, Log, Contact. The `0x` numbers match the home page's section numbers, and `aria-current="page"` underlines the tab for the page you're on (Work on `works.html` and the project pages). If you change the header, change it in every page.
 
-Project pages in `work/` also have a project bar under the header (`<nav class="subnav">`): "← All work", then one link per project that has its own page, numbered like its card (`<small>03</small>Raxif PDF Editor`), with `aria-current="page"` on the page you're on. It sticks under the header and scrolls sideways on narrow screens. The list is repeated in every project page, so when you add a project page, add its link to the bar in all of them.
+Project pages in `work/` also have a project bar under the header (`<nav class="subnav">`): one link per project that has its own page, numbered like its card (`<small>03</small>Raxif PDF Editor`), with `aria-current="page"` on the page you're on. It sticks under the header and scrolls sideways on narrow screens. The list is repeated in every project page, so when you add a project page, add its link to the bar in all of them.
 
 ## Adding a project page
 A project page can use one of two layouts.
