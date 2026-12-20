@@ -820,3 +820,156 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
   html { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
 }
 
+
+/* 20. Project showcase layout (work/raxif.html) ----------------------------- */
+/* Building blocks for a bolder project page. Each is optional, so other project pages
+   can keep the classic .page-head + .prose layout. Images: assets/raxif/paper-*.webp etc. */
+
+/* Hero: text on the left, large artwork on the right, a FIG strip along the bottom */
+.proj-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(24px, 4vw, 56px); row-gap: 0;
+  min-height: calc(100svh - 67px);
+  padding-top: clamp(28px, 4vw, 52px);
+}
+.proj-hero h1 { font-size: calc(clamp(52px, 7.4vw, 116px) * var(--display-scale)); line-height: .95; }
+.proj-hero h1 .nowrap { white-space: nowrap; }   /* keeps "PDF Editor." on one line */
+.proj-hero .lede { max-width: 34ch; }
+.proj-hero-art { margin: 0 calc(var(--gutter) * -.5) 0 0; align-self: center; }
+.proj-hero-art img { display: block; width: 100%; height: auto; max-height: 72svh; object-fit: contain; }
+.proj-hero-art img.leaning { transform: perspective(1400px) rotateX(calc(var(--lean-x, 0deg) * .5)) rotateY(calc(var(--lean-y, 0deg) * .5)); }
+.proj-hero-foot {
+  grid-column: 1 / -1;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  margin-top: clamp(18px, 3vw, 32px); padding: 14px 0 16px; border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+}
+.proj-hero-foot a { text-decoration: none; color: var(--text); border-bottom: 1px solid transparent; }
+.proj-hero-foot a:hover { color: var(--accent); border-bottom-color: currentColor; }
+.proj-hero-foot > span { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+.proj-hero-foot .sep { color: var(--accent); }
+.crosshair { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.3; }
+
+/* Project facts as a ruled strip, with registration marks at both ends */
+.spec { max-width: var(--max); margin: 0 auto; padding: clamp(36px, 5vw, 60px) var(--gutter) 0; }
+.facts.spec-sheet {
+  position: relative; max-width: none; margin: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.spec-sheet > div { padding: 16px 18px 18px; border-left: 1px solid var(--hairline); }
+.spec-sheet > div:first-child { border-left: 0; padding-left: 0; }
+.facts.spec-sheet dt, .facts.spec-sheet dd { padding: 0; border: 0; }
+.facts.spec-sheet dt { margin-bottom: 8px; }
+.facts.spec-sheet dd { font-size: 16px; line-height: 1.35; }
+.spec-sheet::before, .spec-sheet::after {
+  content: ''; position: absolute; top: -7px; width: 13px; height: 13px;
+  background: linear-gradient(var(--accent), var(--accent)) center / 1px 100% no-repeat,
+              linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat;
+}
+.spec-sheet::before { left: -6px; }
+.spec-sheet::after { right: -6px; }
+
+/* Artwork on one side, write-up on the other */
+.split {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 72px); align-items: center;
+}
+.split-art img { display: block; width: 100%; height: auto; }
+
+/* Screenshot carousel (main.js): screenshots laid on a paper stack, held by a brass clip.
+   The deco layer stays put; slides shuffle over it. Without JavaScript the slides are a plain list. */
+.carousel-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -4px 0 18px; }
+.carousel-bar .shots-hint { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.carousel-nav { display: flex; gap: 12px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-btn {
+  display: grid; place-items: center; width: 54px; height: 54px; padding: 0; cursor: pointer;
+  background: none; border: 1.5px solid var(--accent); color: var(--accent);
+  transition: background-color .2s, color .2s, transform .2s var(--ease);
+}
+.carousel-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.carousel-btn:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.carousel-btn:active { transform: scale(.94); }
+.carousel-slides { position: relative; display: grid; gap: clamp(40px, 5vw, 64px); }
+.slide { margin: 0; }
+.slide .zoom { display: block; cursor: zoom-in; }
+.slide img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
+.slide figcaption {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 20px;
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.slide figcaption b { font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.slide figcaption b .sep { color: var(--accent); margin: 0 6px; }
+.slide-count { grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--muted); }
+.slide figcaption p { grid-column: 1 / -1; max-width: 70ch; color: var(--muted); }
+.carousel-deco { display: none; }
+
+.js .carousel-slides { gap: 0; }
+.js .carousel-deco { display: block; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1499 / 907; pointer-events: none; }
+.carousel-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carousel-clip { position: absolute; z-index: 3; left: 4.54%; top: -.22%; width: 13.08%; height: auto; filter: drop-shadow(2px 5px 4px rgba(43, 33, 24, .35)); }
+.js .slide {
+  grid-area: 1 / 1; position: relative; z-index: 1;
+  transform-origin: 50% 90%;
+  transition: opacity .55s var(--ease), transform .65s var(--ease), visibility .65s;
+}
+.js .slide:not(.is-active) { opacity: 0; visibility: hidden; pointer-events: none; }
+.js .slide.is-before { transform: translateX(-6%) rotate(-3deg); }
+.js .slide.is-after { transform: translateX(6%) rotate(3deg); }
+.js .slide-frame { position: relative; aspect-ratio: 1499 / 907; }
+.js .slide-frame .zoom { position: absolute; left: 9%; top: 17.2%; width: 76%; }
+.js .slide img { box-shadow: 0 22px 34px -16px rgba(43, 33, 24, .55); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.js .slide .zoom:hover img { transform: translateY(-4px); box-shadow: 0 30px 40px -18px rgba(43, 33, 24, .6); }
+.js .slide figcaption { margin-top: 10px; }
+.js .carousel-slides { overflow-x: clip; }   /* the shuffled-aside slides must not widen the page */
+.carousel-slides.dragging { cursor: grabbing; user-select: none; }
+
+/* Roadmap: full-width oxblood band with a paper plane, right above the footer */
+.roadmap {
+  margin-top: clamp(72px, 10vw, 140px);
+  background-color: var(--oxblood); color: var(--cream);
+  background-image: var(--grain); background-size: 200px; background-blend-mode: soft-light;
+  overflow: hidden;
+}
+.roadmap-inner {
+  max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center;
+}
+.roadmap .prose h2 { border-bottom-color: rgba(247, 243, 227, .45); }
+.roadmap .prose h2 small { color: #E3D7B8; }
+.roadmap .btn { margin-top: 30px; font-weight: 700; }
+.roadmap .btn-ghost { background: var(--cream); color: var(--cream); }
+.roadmap .btn-ghost::before { background: var(--oxblood); }
+.roadmap .btn-ghost:hover { color: var(--oxblood); }
+.roadmap .btn-ghost:hover::before { background: var(--cream); }
+.roadmap-art { position: relative; aspect-ratio: 2 / 1; }
+.flight-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flight-path path { fill: none; stroke: var(--cream); stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 7 7; vector-effect: non-scaling-stroke; }
+.plane { position: absolute; right: 0; top: 0; width: 62%; height: auto; filter: drop-shadow(0 18px 18px rgba(18, 13, 9, .35)); }
+/* when the band arrives: the flight path draws in, the plane glides along it, then drifts */
+.roadmap-art.in .flight-path { animation: path-draw 1.5s var(--ease) .15s both; }
+.roadmap-art.in .plane { animation: plane-in 1.5s cubic-bezier(.2, .7, .2, 1) .45s both, plane-drift 6s ease-in-out 2.2s infinite; }
+@keyframes path-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes plane-in { from { opacity: 0; transform: translate(-55%, 45%) rotate(-14deg) scale(.6); } }
+@keyframes plane-drift { 50% { transform: translate(-6px, -9px) rotate(-1.5deg); } }
+.contact.flush { margin-top: 0; }
+
+@media (max-width: 960px) {
+  .proj-hero { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+  .proj-hero-art { order: 0; justify-self: center; max-width: 560px; margin: 24px 0 0; }
+  .facts.spec-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spec-sheet > div { border-left: 0; padding: 14px 12px 14px 0; border-top: 1px solid var(--hairline); }
+  .spec-sheet > div:nth-child(-n+3) { border-top: 0; }
+  .split { grid-template-columns: 1fr; }
+  .split-art { max-width: 560px; }
+  .roadmap-inner { grid-template-columns: 1fr; }
+  .roadmap-art { max-width: 480px; width: 100%; justify-self: end; }
+}
+@media (max-width: 560px) {
+  .facts.spec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-sheet > div:nth-child(3) { border-top: 1px solid var(--hairline); }
+  .carousel-btn { width: 44px; height: 44px; }
+  .carousel-bar .shots-hint { font-size: 11px; }
+}

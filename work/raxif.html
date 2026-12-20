@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raxif PDF Editor · Jeff Lim’s Portfolio</title>
-  <meta name="description" content="Raxif is a local, offline PDF editor by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
+  <meta name="description" content="Raxif is a local, offline PDF editor for Windows by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
   <meta name="theme-color" content="#F7F3E3">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jeff Lim’s Portfolio">
   <meta property="og:title" content="Raxif PDF Editor · Jeff Lim’s Portfolio">
-  <meta property="og:description" content="Raxif is a local, offline PDF editor by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
+  <meta property="og:description" content="Raxif is a local, offline PDF editor for Windows by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
   <meta property="og:url" content="https://jefflim05cs.github.io/work/raxif.html">
   <meta property="og:image" content="https://jefflim05cs.github.io/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Jeff Lim, Computer Science, UTM. Games, offline-first tools and Minecraft mods, built in Java.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raxif PDF Editor · Jeff Lim’s Portfolio">
-  <meta name="twitter:description" content="Raxif is a local, offline PDF editor by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
+  <meta name="twitter:description" content="Raxif is a local, offline PDF editor for Windows by Jeff Lim. Every file stays on your device: nothing is uploaded and no account is needed.">
   <meta name="twitter:image" content="https://jefflim05cs.github.io/og-image.png">
 
   <script>
@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="../css/style.css?v=20261219o">
+  <link rel="stylesheet" href="../css/style.css?v=20261220a">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -89,88 +89,133 @@
   </header>
 
   <main id="top">
-    <!-- ============ PROJECT PAGE ============
-         ✏️ Template for a project page: copy this file to work/<project>.html and change the text.
-         The header shows the project's logo (.page-logo). For a project without a logo, use a sigil instead:
-         <div class="page-sigil reveal" id="heroSigil" data-seed="..." aria-hidden="true"></div>
+    <!-- ============ PROJECT PAGE: SHOWCASE LAYOUT ============
+         ✏️ Raxif's page uses the showcase layout. Each block below can be reused on other project pages:
+           .proj-hero   full-height hero: text on the left, large artwork on the right, FIG strip along the bottom
+           .spec        the project facts as a ruled strip (one <div> per fact inside the <dl>)
+           .split       artwork on one side, write-up (.prose) on the other
+           .carousel    screenshots on a paper stack, one at a time (main.js). Without JavaScript they show as a list
+           .roadmap     full-width oxblood band with the paper plane, last thing before the footer
+                        (give the footer the "flush" class so the band meets it)
+         For a simpler page, the classic header is still available: a .page-head with the project's logo
+         (.page-logo) or a sigil: <div class="page-sigil reveal" id="heroSigil" data-seed="..." aria-hidden="true"></div>
          with the same seed as the project's card. -->
-    <header class="page-head">
-      <div>
+    <header class="page-head proj-hero">
+      <div class="proj-hero-copy">
         <a class="crumb" href="../works.html">← All work</a>
-        <p class="kicker reveal">PROJECT 03 <span class="sep">//</span> OFFLINE PDF EDITOR</p>
-        <h1 class="reveal">Raxif PDF Editor<span class="dot">.</span></h1>
+        <p class="kicker reveal">PROJECT 03 <span class="sep">//</span> DESKTOP SOFTWARE</p>
+        <h1 class="reveal">Raxif <span class="nowrap">PDF Editor<span class="dot">.</span></span></h1>
         <p class="lede reveal">A local, offline PDF editor. Every file stays on your device.</p>
-        <dl class="facts reveal">
-          <dt>Built with</dt><dd>Java</dd>
-          <dt>Runs</dt><dd>Offline, on your device</dd>
-          <dt>Accounts</dt><dd>None needed</dd>
-          <dt>Source</dt><dd>Closed source</dd>
-          <dt>Get the app</dt><dd><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">raxif-pdfs.pages.dev ↗</a></dd>
-        </dl>
+        <div class="cta reveal">
+          <a class="btn btn-solid" href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">Get Raxif ↗</a>
+        </div>
       </div>
-      <figure class="page-logo reveal">
-        <img src="../assets/raxif/logo.webp" alt="Raxif logo" width="512" height="512">
+      <figure class="proj-hero-art reveal">
+        <img src="../assets/raxif/paper-r.webp" alt="The letter R built from a stack of cream paper, its pages curling, held by a brass clip" width="1371" height="1008" fetchpriority="high">
       </figure>
+      <div class="proj-hero-foot">
+        <a href="#facts">↓ Scroll to explore</a>
+        <span>FIG. 01 <span class="sep">/</span> Paper study <svg class="crosshair" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg></span>
+      </div>
     </header>
 
-    <section class="section" aria-label="About the project">
+    <section class="spec" id="facts" aria-label="Project facts">
+      <dl class="facts spec-sheet reveal">
+        <div><dt>Built with</dt><dd>Java</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Runs</dt><dd>Offline, on your device</dd></div>
+        <div><dt>Accounts</dt><dd>None needed</dd></div>
+        <div><dt>Source</dt><dd>Closed source</dd></div>
+        <div><dt>Get the app</dt><dd><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">raxif-pdfs.pages.dev ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="section split" aria-labelledby="why-h">
+      <figure class="split-art reveal">
+        <img src="../assets/raxif/torn-pdf.webp" alt="A stack of PDF pages torn in two, one half held together by a brass clip" width="1400" height="829" loading="lazy">
+      </figure>
+      <div class="prose reveal">
+        <h2 id="why-h"><small>0x01</small>Why I built it</h2>
+        <p>I needed to merge and rearrange some PDFs, so I tried using some online tools. After doing all the work, I hit a paywall at the export step. Beyond that, I didn’t trust what those services were doing with my files once they were uploaded. So I built my own.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what-h">
+      <div class="prose reveal">
+        <h2 id="what-h"><small>0x02</small>What it is</h2>
+        <p>Raxif is a local, offline PDF editor. Every file stays on your device: nothing is uploaded. No accounts are needed to use the app. Currently, it has six tools:</p>
+        <ul class="hex-list">
+          <li>Combine PDFs</li>
+          <li>Images to PDF</li>
+          <li>Split</li>
+          <li>Edit pages: reorder, rotate, watermark, page numbers</li>
+          <li>PDF to images</li>
+          <li>Compress</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="shots-h">
       <div class="prose">
-        <section class="reveal" aria-labelledby="why-h">
-          <h2 id="why-h"><small>0x01</small>Why I built it</h2>
-          <p>I needed to merge and rearrange some PDFs, so I tried using some online tools. After doing all the work, I hit a paywall at the export step. Beyond that, I didn’t trust what those services were doing with my files once they were uploaded. So I built my own.</p>
-        </section>
-
-        <section class="reveal" aria-labelledby="what-h">
-          <h2 id="what-h"><small>0x02</small>What it is</h2>
-          <p>Raxif is a local, offline PDF editor. Every file stays on your device: nothing is uploaded. No accounts are needed to use the app. Currently, it has six tools:</p>
-          <ul class="hex-list">
-            <li>Combine PDFs</li>
-            <li>Images to PDF</li>
-            <li>Split</li>
-            <li>Edit pages: reorder, rotate, watermark, page numbers</li>
-            <li>PDF to images</li>
-            <li>Compress</li>
-          </ul>
-        </section>
-
-        <section class="wide" aria-labelledby="shots-h">
-          <h2 id="shots-h" class="reveal"><small>0x03</small>Screenshots</h2>
-          <!-- ✏️ One .shot per screenshot: the image across the full page width with its title and text underneath.
-               The link around each image opens it full size (main.js shows it over the page).
-               Images live in assets/raxif/. Use screenshots about 2000px wide so they stay sharp. -->
-          <p class="shots-hint reveal">Click a screenshot to see it full size.</p>
-          <div class="shots">
-            <figure class="shot reveal">
-              <a class="zoom" href="../assets/raxif/home.webp"><img src="../assets/raxif/home.webp" alt="Raxif home screen listing all six tools: Combine PDF Files, Images to PDF, Split PDF, Edit PDF Pages, PDF to Images and Compress PDF" width="2000" height="1076" loading="lazy"></a>
-              <figcaption>
-                <b>FIG. 1</b>
-                <h3>Home screen</h3>
-                <p>All six tools, one click away.</p>
-              </figcaption>
-            </figure>
-            <figure class="shot reveal">
-              <a class="zoom" href="../assets/raxif/images-to-pdf.webp"><img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images, Energy Canister.png and Loader.png, queued for conversion" width="2000" height="1077" loading="lazy"></a>
-              <figcaption>
-                <b>FIG. 2</b>
-                <h3>Images to PDF</h3>
-                <p>Two images queued for conversion into a single PDF. Drag rows to reorder them, or sort them by file name.</p>
-              </figcaption>
-            </figure>
+        <h2 id="shots-h" class="reveal"><small>0x03</small>Screenshots</h2>
+      </div>
+      <!-- ✏️ Screenshot carousel (main.js). One <figure class="slide"> per screenshot: the image inside
+           <a class="zoom"> (same file, opens it full size) and a caption with a FIG number, title and text.
+           FIG numbers carry on from the hero's FIG. 01. The counter (01 — 02) and the arrows are added by main.js.
+           Images live in assets/raxif/. Use screenshots about 2000px wide (aspect about 1.86:1) so they fit the frame. -->
+      <div class="carousel reveal" aria-roledescription="carousel" aria-label="Raxif screenshots">
+        <div class="carousel-bar">
+          <p class="shots-hint">Click a screenshot to see it full size.</p>
+          <div class="carousel-nav" hidden>
+            <button class="carousel-btn" type="button" data-step="-1" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <button class="carousel-btn" type="button" data-step="1" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
           </div>
-        </section>
+        </div>
+        <div class="carousel-slides" aria-live="polite">
+          <!-- the paper stack behind the screenshot and the brass clip over its corner (decoration) -->
+          <div class="carousel-deco" aria-hidden="true">
+            <img class="carousel-paper" src="../assets/raxif/paper-stack.webp" alt="" width="1499" height="907" loading="lazy">
+            <img class="carousel-clip" src="../assets/raxif/paper-clip.webp" alt="" width="196" height="229" loading="lazy">
+          </div>
+          <figure class="slide">
+            <div class="slide-frame">
+              <a class="zoom" href="../assets/raxif/home.webp"><img src="../assets/raxif/home.webp" alt="Raxif home screen listing all six tools: Combine PDF Files, Images to PDF, Split PDF, Edit PDF Pages, PDF to Images and Compress PDF" width="2000" height="1076" loading="lazy"></a>
+            </div>
+            <figcaption>
+              <b>FIG. 02 <span class="sep">/</span> Home screen</b>
+              <p>All six tools, one click away.</p>
+            </figcaption>
+          </figure>
+          <figure class="slide">
+            <div class="slide-frame">
+              <a class="zoom" href="../assets/raxif/images-to-pdf.webp"><img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images, Energy Canister.png and Loader.png, queued for conversion" width="2000" height="1077" loading="lazy"></a>
+            </div>
+            <figcaption>
+              <b>FIG. 03 <span class="sep">/</span> Images to PDF</b>
+              <p>Two images queued for conversion into a single PDF. Drag rows to reorder them, or sort them by file name.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-        <section class="reveal" aria-labelledby="next-h">
+    <section class="roadmap" aria-labelledby="next-h">
+      <div class="roadmap-inner">
+        <div class="prose reveal">
           <h2 id="next-h"><small>0x04</small>What’s next</h2>
           <p>Raxif is a personal tool, so new features land as I need them.</p>
-        </section>
-
-        <p class="links reveal"><a href="../works.html">← Back to all work</a></p>
+          <a class="btn btn-ghost" href="../works.html">← All work</a>
+        </div>
+        <div class="roadmap-art reveal" aria-hidden="true">
+          <svg class="flight-path" viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M10 292 C 120 292, 200 222, 160 176 C 120 132, 58 182, 125 212 C 200 246, 250 192, 284 152"/></svg>
+          <img class="plane" src="../assets/raxif/paper-plane.webp" alt="" width="1200" height="785" loading="lazy">
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ============ CONTACT ============ -->
-  <footer class="contact" id="contact">
+  <footer class="contact flush" id="contact">
     <div class="contact-inner">
       <div>
         <span class="section-no">0x04</span>
@@ -187,8 +232,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../js/sigil.js?v=20261219o"></script>
-  <script src="../js/main.js?v=20261219o"></script>
-  <script src="../js/motion.js?v=20261219o"></script>
+  <script src="../js/sigil.js?v=20261220a"></script>
+  <script src="../js/main.js?v=20261220a"></script>
+  <script src="../js/motion.js?v=20261220a"></script>
 </body>
 </html>

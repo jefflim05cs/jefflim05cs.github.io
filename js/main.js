@@ -1,5 +1,5 @@
 /* ==========================================================================
-   main.js (v2): boot, sigils, honeycomb, theme, reveals, screenshot viewer.
+   main.js (v2): boot, sigils, honeycomb, theme, reveals, screenshot carousel and viewer.
    Animation flourishes (decode, tilt, count-up) live in motion.js.
    Shared by every page (index.html, works.html, work/*.html). Each part runs only
    if its elements are on the page, so a page includes just the parts it needs.
@@ -204,6 +204,78 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('hexfile-theme', next); } catch (e) {}
     syncTheme();
+  });
+
+  /* ---------- Screenshot carousel ----------
+     <div class="carousel"> with <figure class="slide"> children (project pages). Shows one
+     screenshot at a time: arrow buttons, the left/right keys (while focus is in the carousel)
+     and a swipe or drag move between them, wrapping round at the ends. Slides before the
+     current one get .is-before, slides after it .is-after (the CSS shuffles them aside).
+     Without this script the slides stay a plain list. */
+  $$('.carousel').forEach(function (car) {
+    var slides = $$('.slide', car);
+    var nav = $('.carousel-nav', car);
+    var stage = $('.carousel-slides', car);
+    if (slides.length < 2 || !nav || !stage) { slides.forEach(function (s) { s.classList.add('is-active'); }); return; }
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var current = 0;
+    slides.forEach(function (s, i) {
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', 'slide');
+      s.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+      var cap = $('figcaption', s);
+      if (cap) {
+        var count = document.createElement('span');
+        count.className = 'slide-count';
+        count.setAttribute('aria-hidden', 'true');
+        count.textContent = pad(i + 1) + ' — ' + pad(slides.length);
+        cap.appendChild(count);
+      }
+    });
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        var on = k === current;
+        s.classList.toggle('is-active', on);
+        s.classList.toggle('is-before', k < current);
+        s.classList.toggle('is-after', k > current);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.inert = !on; // hidden slides' links can't be tabbed to
+      });
+    }
+    show(0);
+    nav.hidden = false;
+    $$('[data-step]', nav).forEach(function (b) {
+      b.addEventListener('click', function () { show(current + parseInt(b.getAttribute('data-step'), 10)); });
+    });
+    car.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+    // Swipe (touch) or drag (mouse). A real drag doesn't also open the full-size viewer.
+    var startX = null, startY = 0, swiped = false;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      startX = e.clientX; startY = e.clientY; swiped = false;
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - startY)) stage.classList.add('dragging');
+    });
+    function end(e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      startX = null;
+      stage.classList.remove('dragging');
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
+    }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', function () { startX = null; stage.classList.remove('dragging'); });
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); }); // no ghost image while dragging
+    stage.addEventListener('click', function (e) {
+      if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; }
+    });
   });
 
   /* ---------- Screenshot viewer ----------

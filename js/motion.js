@@ -134,9 +134,9 @@
   }
 
   /* ---------- Living sigil ----------
-     The hero plate (home) or project logo (project pages) leans toward the cursor,
+     The hero plate (home), or the project logo or hero artwork (project pages), leans toward the cursor,
      easing toward the target each frame. Clicking the hero sigil pulses it. */
-  var tiltEl = document.querySelector('.plate-inner, .page-logo img, .page-sigil');
+  var tiltEl = document.querySelector('.plate-inner, .page-logo img, .page-sigil, .proj-hero-art img');
   if (tiltEl && finePointer) {
     var cur = { x: 0, y: 0 }, target = { x: 0, y: 0 }, running = false;
     window.addEventListener('pointermove', function (e) {
@@ -162,7 +162,7 @@
   /* ---------- Custom cursor ----------
      A hex dot that sits exactly on the pointer and a hex ring that trails it.
      States (classes on .cursor): is-link (over something clickable), is-text (over
-     readable text), is-down (mouse pressed), on-dark (over the dark footer/ticker),
+     readable text), is-down (mouse pressed), on-dark (over the dark footer/ticker/roadmap band),
      is-hidden (pointer left the window). A short label names some targets. */
   if (finePointer) {
     var cursor = document.createElement('div');
@@ -193,7 +193,7 @@
       var link = t.closest(LINK);
       cursor.classList.toggle('is-link', !!link);
       cursor.classList.toggle('is-text', !link && !!t.closest(TEXT));
-      cursor.classList.toggle('on-dark', !!t.closest('.contact, .ticker'));
+      cursor.classList.toggle('on-dark', !!t.closest('.contact, .ticker, .roadmap'));
       var text = labelFor(link);
       label.textContent = text;
       cursor.classList.toggle('has-label', !!text);
