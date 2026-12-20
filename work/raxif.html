@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
-  <link rel="stylesheet" href="../css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../css/style.css?v=20261220e">
 </head>
 
 <!-- ✏️ data-owner seeds your personal sigil -->
@@ -99,7 +99,7 @@
   <main id="top">
     <!-- ============ PROJECT PAGE: SHOWCASE LAYOUT ============
          ✏️ Raxif's page uses the showcase layout. Each block below can be reused on other project pages:
-           .proj-hero   full-height hero: text on the left, large artwork on the right, FIG strip along the bottom
+           .proj-hero   full-height hero: title, intro and button on the left, large artwork on the right
            .spec        the project facts as a ruled strip (one <div> per fact inside the <dl>)
            .split       artwork on one side, write-up (.prose) on the other
            .carousel    screenshots on a paper stack, one at a time (main.js). Without JavaScript they show as a list
@@ -110,7 +110,6 @@
          with the same seed as the project's card. -->
     <header class="page-head proj-hero">
       <div class="proj-hero-copy">
-        <p class="kicker reveal">PROJECT 03 <span class="sep">//</span> DESKTOP SOFTWARE</p>
         <h1 class="reveal">Raxif <span class="nowrap">PDF Editor<span class="dot">.</span></span></h1>
         <p class="lede reveal">A local, offline PDF editor. Every file stays on your device.</p>
         <div class="cta reveal">
@@ -120,10 +119,6 @@
       <figure class="proj-hero-art reveal">
         <img src="../assets/raxif/paper-r.webp" alt="The letter R built from a stack of cream paper, its pages curling, held by a brass clip" width="1371" height="1008" fetchpriority="high">
       </figure>
-      <div class="proj-hero-foot">
-        <a href="#facts">↓ Scroll to explore</a>
-        <span>FIG. 01 <span class="sep">/</span> Paper study <svg class="crosshair" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg></span>
-      </div>
     </header>
 
     <section class="spec" id="facts" aria-label="Project facts">
@@ -133,7 +128,6 @@
         <div><dt>Runs</dt><dd>Offline, on your device</dd></div>
         <div><dt>Accounts</dt><dd>None needed</dd></div>
         <div><dt>Source</dt><dd>Closed source</dd></div>
-        <div><dt>Get the app</dt><dd><a href="https://raxif-pdfs.pages.dev/" target="_blank" rel="noopener">raxif-pdfs.pages.dev ↗</a></dd></div>
       </dl>
     </section>
 
@@ -168,7 +162,7 @@
       </div>
       <!-- ✏️ Screenshot carousel (main.js). One <figure class="slide"> per screenshot: the image inside
            <a class="zoom"> (same file, opens it full size) and a caption with a FIG number, title and text.
-           FIG numbers carry on from the hero's FIG. 01. The counter (01 — 02) and the arrows are added by main.js.
+           FIG numbers count up from FIG. 01. The counter (01 — 02) and the arrows are added by main.js.
            Images live in assets/raxif/. Use screenshots about 2000px wide (aspect about 1.86:1) so they fit the frame. -->
       <div class="carousel reveal" aria-roledescription="carousel" aria-label="Raxif screenshots">
         <div class="carousel-bar">
@@ -189,7 +183,7 @@
               <a class="zoom" href="../assets/raxif/home.webp"><img src="../assets/raxif/home.webp" alt="Raxif home screen listing all six tools: Combine PDF Files, Images to PDF, Split PDF, Edit PDF Pages, PDF to Images and Compress PDF" width="2000" height="1076" loading="lazy"></a>
             </div>
             <figcaption>
-              <b>FIG. 02 <span class="sep">/</span> Home screen</b>
+              <b>FIG. 01 <span class="sep">/</span> Home screen</b>
               <p>All six tools, one click away.</p>
             </figcaption>
           </figure>
@@ -198,7 +192,7 @@
               <a class="zoom" href="../assets/raxif/images-to-pdf.webp"><img src="../assets/raxif/images-to-pdf.webp" alt="Raxif's Images to PDF screen with two images, Energy Canister.png and Loader.png, queued for conversion" width="2000" height="1077" loading="lazy"></a>
             </div>
             <figcaption>
-              <b>FIG. 03 <span class="sep">/</span> Images to PDF</b>
+              <b>FIG. 02 <span class="sep">/</span> Images to PDF</b>
               <p>Two images queued for conversion into a single PDF. Drag rows to reorder them, or sort them by file name.</p>
             </figcaption>
           </figure>
@@ -238,8 +232,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../js/sigil.js?v=20261220d"></script>
-  <script src="../js/main.js?v=20261220d"></script>
-  <script src="../js/motion.js?v=20261220d"></script>
+  <script src="../js/sigil.js?v=20261220e"></script>
+  <script src="../js/main.js?v=20261220e"></script>
+  <script src="../js/motion.js?v=20261220e"></script>
 </body>
 </html>

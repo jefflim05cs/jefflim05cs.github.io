@@ -819,13 +819,12 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
 /* Building blocks for a bolder project page. Each is optional, so other project pages
    can keep the classic .page-head + .prose layout. Images: assets/raxif/paper-*.webp etc. */
 
-/* Hero: text on the left, large artwork on the right, a FIG strip along the bottom */
+/* Hero: title, intro and button on the left, large artwork on the right */
 .proj-hero {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  grid-template-rows: 1fr auto;
   column-gap: clamp(24px, 4vw, 56px); row-gap: 0;
   min-height: calc(100svh - var(--mast-h, 67px) - var(--subnav-h, 0px));
-  padding-top: clamp(28px, 4vw, 52px);
+  padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(28px, 4vw, 52px);
 }
 .proj-hero h1 { font-size: calc(clamp(52px, 7.4vw, 116px) * var(--display-scale)); line-height: .95; }
 .proj-hero h1 .nowrap { white-space: nowrap; }   /* keeps "PDF Editor." on one line */
@@ -833,23 +832,12 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
 .proj-hero-art { margin: 0 calc(var(--gutter) * -.5) 0 0; align-self: center; }
 .proj-hero-art img { display: block; width: 100%; height: auto; max-height: 72svh; object-fit: contain; }
 .proj-hero-art img.leaning { transform: perspective(1400px) rotateX(calc(var(--lean-x, 0deg) * .5)) rotateY(calc(var(--lean-y, 0deg) * .5)); }
-.proj-hero-foot {
-  grid-column: 1 / -1;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
-  margin-top: clamp(18px, 3vw, 32px); padding: 14px 0 16px; border-top: 1px solid var(--line);
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-}
-.proj-hero-foot a { text-decoration: none; color: var(--text); border-bottom: 1px solid transparent; }
-.proj-hero-foot a:hover { color: var(--accent); border-bottom-color: currentColor; }
-.proj-hero-foot > span { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
-.proj-hero-foot .sep { color: var(--accent); }
-.crosshair { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.3; }
 
 /* Project facts as a ruled strip, with registration marks at both ends */
 .spec { max-width: var(--max); margin: 0 auto; padding: clamp(36px, 5vw, 60px) var(--gutter) 0; }
 .facts.spec-sheet {
   position: relative; max-width: none; margin: 0;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .spec-sheet > div { padding: 16px 18px 18px; border-left: 1px solid var(--hairline); }
@@ -946,7 +934,7 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
 .contact.flush { margin-top: 0; }
 
 @media (max-width: 960px) {
-  .proj-hero { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+  .proj-hero { grid-template-columns: 1fr; min-height: 0; }
   .proj-hero-art { order: 0; justify-self: center; max-width: 560px; margin: 24px 0 0; }
   .facts.spec-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .spec-sheet > div { border-left: 0; padding: 14px 12px 14px 0; border-top: 1px solid var(--hairline); }

@@ -29,10 +29,10 @@ A project page can use one of two layouts.
 **Classic** (simple): a `.page-head` with the title, a ruled facts list (`.facts`) and the project's logo (`.page-logo`), or a sigil for a project without a logo, then the write-up in `.prose` sections. The comment at the top of `work/raxif.html`'s `<main>` has the sigil markup.
 
 **Showcase** (`work/raxif.html`): bigger artwork and a bolder look, built from these blocks (styles in section 20 of `css/style.css`):
-- `.proj-hero`: full-height hero. Text, kicker and a "Get …" button on the left, large artwork on the right, a FIG strip (Scroll to explore · FIG. 01) along the bottom.
+- `.proj-hero`: full-height hero. Title, a one-line intro and a "Get …" button on the left, large artwork on the right.
 - `.spec`: the project facts as a ruled strip with registration marks. One `<div>` per fact (`<dt>` + `<dd>`) inside `<dl class="facts spec-sheet">`.
 - `.split`: artwork on one side, a `.prose` write-up on the other.
-- `.carousel`: screenshots laid on the paper stack, one at a time. Arrow buttons, the left/right keys and swipe move between them (main.js adds the arrows' behaviour and the 01 — 02 counter). One `<figure class="slide">` per screenshot: the image inside `<a class="zoom">` (same file, so clicking opens it full size) and a caption with a FIG number, title and text. FIG numbers carry on from the hero's FIG. 01. Without JavaScript the slides show as a plain list.
+- `.carousel`: screenshots laid on the paper stack, one at a time. Arrow buttons, the left/right keys and swipe move between them (main.js adds the arrows' behaviour and the 01 — 02 counter). One `<figure class="slide">` per screenshot: the image inside `<a class="zoom">` (same file, so clicking opens it full size) and a caption with a FIG number, title and text. FIG numbers count up from FIG. 01. Without JavaScript the slides show as a plain list.
 - `.roadmap`: full-width oxblood band with the paper plane, the last thing in `<main>`. Give the footer the `flush` class (`<footer class="contact flush">`) so the band meets it.
 
 Section headings follow the site's usual style: `<h2><small>0x01</small>Why I built it</h2>` inside `.prose`.
