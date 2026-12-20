@@ -830,7 +830,7 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   grid-template-rows: 1fr auto;
   column-gap: clamp(24px, 4vw, 56px); row-gap: 0;
-  min-height: calc(100svh - 67px);
+  min-height: calc(100svh - var(--mast-h, 67px) - var(--subnav-h, 0px));
   padding-top: clamp(28px, 4vw, 52px);
 }
 .proj-hero h1 { font-size: calc(clamp(52px, 7.4vw, 116px) * var(--display-scale)); line-height: .95; }
@@ -973,3 +973,33 @@ html.has-cursor:has(dialog[open]) dialog[open] { cursor: zoom-out !important; }
   .carousel-btn { width: 44px; height: 44px; }
   .carousel-bar .shots-hint { font-size: 11px; }
 }
+
+/* 21. Project bar (project pages in work/) ----------------------------------- */
+/* A second bar under the header listing every project that has its own page. It sticks
+   under the header; main.js measures both bars into --mast-h and --subnav-h. On narrow
+   screens it scrolls sideways. */
+.subnav {
+  position: sticky; top: var(--mast-h, 67px); z-index: 29;
+  display: flex; align-items: stretch;
+  padding: 0 var(--gutter);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  overflow-x: auto; scrollbar-width: none;
+  transition: background-color .3s;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a {
+  position: relative; display: flex; align-items: baseline; gap: 8px; flex: none;
+  padding: 11px 20px; white-space: nowrap; text-decoration: none; color: var(--muted);
+  border-right: 1px solid var(--hairline);
+  transition: color .2s;
+}
+.subnav a:first-child { padding-left: 0; }
+.subnav a:hover, .subnav a[aria-current="page"] { color: var(--text); }
+.subnav small { font-size: 10px; color: var(--accent); }
+.subnav .subnav-back { color: var(--accent); }
+.subnav .subnav-back:hover { color: var(--text); }
+.subnav a[aria-current="page"]::after {
+  content: ''; position: absolute; left: 20px; right: 20px; bottom: -1px; height: 2px; background: var(--accent);
+}
+html:has(.subnav) { scroll-padding-top: calc(var(--mast-h, 67px) + var(--subnav-h, 42px) + 16px); }

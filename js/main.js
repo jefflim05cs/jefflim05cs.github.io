@@ -1,5 +1,5 @@
 /* ==========================================================================
-   main.js (v2): boot, sigils, honeycomb, theme, reveals, screenshot carousel and viewer.
+   main.js (v2): boot, sigils, honeycomb, theme, reveals, project bar, screenshot carousel and viewer.
    Animation flourishes (decode, tilt, count-up) live in motion.js.
    Shared by every page (index.html, works.html, work/*.html). Each part runs only
    if its elements are on the page, so a page includes just the parts it needs.
@@ -15,6 +15,20 @@
 
   if ($('#seedLabel')) $('#seedLabel').textContent = owner;
   if ($('#year')) $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- Bar heights ----------
+     The project bar (.subnav, project pages) sticks just under the header, whose height
+     changes when the nav wraps on small screens. Both heights go into CSS variables. */
+  var mast = $('.masthead'), subnav = $('.subnav');
+  function syncBars() {
+    if (mast) root.style.setProperty('--mast-h', mast.offsetHeight + 'px');
+    if (subnav) root.style.setProperty('--subnav-h', subnav.offsetHeight + 'px');
+  }
+  if (subnav) {
+    syncBars();
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(syncBars); ro.observe(mast); ro.observe(subnav); }
+    else window.addEventListener('resize', syncBars);
+  }
 
   /* ---------- Sigils ---------- */
   // Hero sigil: the owner's sigil on the home page, or a project's sigil on a
