@@ -8,6 +8,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `index.html`: home page. Hero, short teaser cards for Selected work, Toolkit, Log and Contact
 - `works.html`: all projects as a list, one row each with its full card text
 - `work/`: one page per project with the full write-up, e.g. `work/raxif.html` (showcase layout, see below)
+- `blackvolt/privacy.html`: BlackVolt's privacy policy. The game and the App Store link to https://jefflim05cs.github.io/blackvolt/privacy, so never move it. The same words are in the game's repository; change both together, with the date
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file. Section 20 holds the project showcase layout, section 21 the project bar.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, project bar heights, screenshot carousel, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
@@ -15,7 +16,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `assets/`: résumé PDF and project images (`mods/`, `raxif/`). `raxif/` holds the logo, the screenshots and the paper artwork for its page: `paper-r` (hero), `torn-pdf`, `paper-stack` and `paper-clip` (the carousel frame; the clip is cut out of the stack so it sits over the screenshot's corner) and `paper-plane`. All have transparent backgrounds, so they work in both themes.
 - `licenses/`: font licenses (SIL Open Font License 1.1)
 
-When you change anything in `css/` or `js/`, bump the `?v=` code on its links in every page (`index.html`, `works.html`, `work/*.html`) so browsers fetch the new file.
+When you change anything in `css/` or `js/`, bump the `?v=` code on its links in every page (`index.html`, `works.html`, `work/*.html`, `blackvolt/*.html`) so browsers fetch the new file.
 
 The boot intro only plays on pages whose `<html>` tag has `data-intro` (the home page).
 
