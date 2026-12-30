@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr-CA" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soutien technique de BlackVolt</title>
+  <meta name="description" content="De l’aide pour BlackVolt, un jeu pour iPhone de Jeff Lim : comment me joindre, signaler un bogue et protéger votre progression.">
+  <meta name="theme-color" content="#F7F3E3">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Link previews (LinkedIn, Discord, Slack, X, messaging apps). Social sites need absolute URLs. -->
+  <link rel="canonical" href="https://jefflim05cs.github.io/blackvolt/support-fr">
+  <!-- The same page in each language, for search engines -->
+  <link rel="alternate" hreflang="en" href="https://jefflim05cs.github.io/blackvolt/support">
+  <link rel="alternate" hreflang="fr" href="https://jefflim05cs.github.io/blackvolt/support-fr">
+  <link rel="alternate" hreflang="x-default" href="https://jefflim05cs.github.io/blackvolt/support">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeff Lim’s Portfolio">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:title" content="Soutien technique de BlackVolt">
+  <meta property="og:description" content="De l’aide pour BlackVolt, un jeu pour iPhone de Jeff Lim : comment me joindre, signaler un bogue et protéger votre progression.">
+  <meta property="og:url" content="https://jefflim05cs.github.io/blackvolt/support-fr">
+  <meta property="og:image" content="https://jefflim05cs.github.io/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeff Lim, informatique, UTM. Jeux, outils hors ligne et mods Minecraft, conçus en Java.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Soutien technique de BlackVolt">
+  <meta name="twitter:description" content="De l’aide pour BlackVolt, un jeu pour iPhone de Jeff Lim : comment me joindre, signaler un bogue et protéger votre progression.">
+  <meta name="twitter:image" content="https://jefflim05cs.github.io/og-image.png">
+
+  <script>
+    /* Theme + boot decided before first paint (no flash). The boot intro only runs
+       on pages whose <html> has data-intro (the home page). Same script on every page. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { var t = localStorage.getItem('hexfile-theme'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t); } catch (e) {}
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('hexfile-booted') === '1'; } catch (e) {}
+      if (d.hasAttribute('data-intro') && !reduce && !seen) d.classList.add('booting');
+
+      /* Safety net: if the page script fails or never finishes, skip the intro and
+         show all content instead of a stuck or blank page. main.js sets __siteReady. */
+      function bail() { d.classList.remove('booting'); d.classList.remove('js'); }
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        var scriptFailed = t && t.tagName === 'SCRIPT';
+        if (!window.__siteReady && (scriptFailed || t === window)) bail();
+      }, true);
+      setTimeout(function () { if (!window.__siteReady) bail(); }, 6000);
+    })();
+  </script>
+
+  <!-- Fonts are served from fonts/ (see the @font-face rules in css/style.css). Preloaded so text doesn't flash in a fallback font. -->
+  <link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/space-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ?v= forces browsers to fetch fresh files after an update: bump it whenever css/ or js/ change -->
+  <link rel="stylesheet" href="../css/style.css?v=20261230a">
+</head>
+
+<!-- ✏️ data-owner seeds your personal sigil -->
+<body data-owner="JEFF LIM">
+
+  <!-- ============ MASTHEAD ============
+       Same header as every page. It stays in English (lang="en"), because the pages it links to are. -->
+  <header class="masthead" lang="en">
+    <a class="brand" href="../index.html" aria-label="Jeff Lim — home">
+      <svg class="monogram" viewBox="0 0 48 54" aria-hidden="true">
+        <polygon points="24,2 46,14.5 46,39.5 24,52 2,39.5 2,14.5"/>
+        <text x="24" y="32" text-anchor="middle">JL</text>
+      </svg>
+      <span class="brand-name">JEFF LIM</span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../index.html"><small>0x00</small>Home</a>
+      <a href="../works.html"><small>0x01</small>Work</a>
+      <a href="../index.html#toolkit"><small>0x02</small>Toolkit</a>
+      <a href="../index.html#log"><small>0x03</small>Log</a>
+      <a href="../index.html#contact"><small>0x04</small>Contact</a>
+    </nav>
+    <div class="mast-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7"/><path d="M12 2v20l8.7-5V7z" class="fill"/></svg>
+        <span id="themeLabel">DARK</span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="../assets/Jeff_Lim_Resume.pdf?v=20261119" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </header>
+
+  <!-- BlackVolt's support page in French (Quebec's, like the game's French). A translation of support.html:
+       change both together. Names of settings and messages are the ones the game shows in French
+       (data/languages/fr.po in the game's repository).
+       It has no .reveal classes, so nothing on it waits for a script. -->
+  <main id="top">
+    <header class="page-head solo">
+      <div>
+        <p class="kicker">BLACKVOLT <span class="sep">//</span> SOUTIEN <span class="sep">//</span> <a class="section-link" href="support.html" hreflang="en" lang="en">English</a></p>
+        <h1>Soutien technique<span class="dot">.</span></h1>
+        <p class="lede">De l’aide pour BlackVolt, le jeu de combat stratégique pour iPhone.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Soutien technique">
+      <div class="prose">
+        <section>
+          <h2><small>0x01</small>Me joindre</h2>
+          <p>Un problème avec le jeu, un bogue ou une question? Écrivez-moi à <a href="mailto:icarz.software@gmail.com?subject=BlackVolt%20support">icarz.software@gmail.com</a>.</p>
+          <p>La même adresse se trouve dans les paramètres du jeu, sous <strong>Soutien technique</strong>.</p>
+        </section>
+
+        <section>
+          <h2><small>0x02</small>Signaler un bogue</h2>
+          <p>Dites-moi&nbsp;:</p>
+          <ul class="hex-list">
+            <li>Ce qui s’est passé et ce que vous faisiez</li>
+            <li>Le modèle de votre iPhone et sa version d’iOS</li>
+            <li>La version du jeu, au bas de la page des paramètres</li>
+          </ul>
+          <p>Une capture ou un enregistrement d’écran aide aussi.</p>
+        </section>
+
+        <section>
+          <h2><small>0x03</small>Questions fréquentes</h2>
+          <p><strong>Où ma progression est-elle sauvegardée?</strong> Uniquement sur votre iPhone, et dans vos propres sauvegardes d’iPhone si vous en faites. Je n’en ai aucune copie, donc je ne peux pas la restaurer pour vous.</p>
+          <p><strong>Que se passe-t-il si je supprime le jeu?</strong> Tout ce qu’il a sauvegardé sur votre iPhone est effacé en même temps.</p>
+          <p><strong>Puis-je recommencer à zéro?</strong> Oui. Choisissez «&nbsp;Effacer la progression&nbsp;» dans les paramètres. C’est irréversible, alors le jeu vous le demande deux fois.</p>
+          <p><strong>Que veut dire «&nbsp;Non sauvegardé&nbsp;: libérez de l’espace&nbsp;»?</strong> Votre iPhone est plein, alors votre dernier combat n’a pas été sauvegardé. Libérez de l’espace, puis revenez au jeu avant de le fermer.</p>
+          <p><strong>Puis-je atténuer les lumières clignotantes?</strong> Oui. Activez «&nbsp;Moins d’éclairs&nbsp;» dans les paramètres, ou dans l’avertissement affiché au démarrage du jeu. Cette option atténue les éclairs, mais ne les enlève pas tous.</p>
+        </section>
+
+        <section>
+          <h2><small>0x04</small>Confidentialité</h2>
+          <p>Le jeu ne recueille aucun renseignement personnel. La <a href="privacy-fr.html">politique de confidentialité</a> explique ce qu’il advient de votre progression et des courriels que vous m’envoyez.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact">
+    <p class="colophon">© <span id="year">2026</span> Jeff Lim</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/sigil.js?v=20261220e"></script>
+  <script src="../js/main.js?v=20261220e"></script>
+  <script src="../js/motion.js?v=20261220e"></script>
+</body>
+</html>

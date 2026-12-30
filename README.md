@@ -10,6 +10,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `work/`: one page per project with the full write-up, e.g. `work/raxif.html` (showcase layout, see below)
 - `blackvolt/privacy.html`: BlackVolt's privacy policy. The game and the App Store link to https://jefflim05cs.github.io/blackvolt/privacy, so never move it. The same words are in the game's repository; change both together, with the date
 - `blackvolt/support.html`: BlackVolt's support page: how to get in touch, report a bug, and common questions. The App Store will link to https://jefflim05cs.github.io/blackvolt/support, so never move it once it does
+- `blackvolt/privacy-fr.html` and `blackvolt/support-fr.html`: the same two pages in French, at https://jefflim05cs.github.io/blackvolt/privacy-fr and https://jefflim05cs.github.io/blackvolt/support-fr. Change each one together with its English page, and the policy's date too. The French is Quebec's, following the rules in the game's `docs/CONTRIBUTING.md`, and names of settings are the ones the game shows in French (`data/languages/fr.po`). The header stays in English, marked `lang="en"`. Each page links to its other language in the line above its title and in its `hreflang` tags
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file. Section 20 holds the project showcase layout, section 21 the project bar.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, project bar heights, screenshot carousel, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
@@ -49,7 +50,7 @@ Steps:
 6. Add the new page to the project bar (`<nav class="subnav">`) in every project page, including the new one, in project-number order. Move `aria-current="page"` to the new page's own link in its copy.
 
 ## Palette
-Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7` · Manila `#E3D7B8` (plates)
+Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray `#B3B6B7` · Manila `#ECE0C0` (plates)
 
 The look is a classified dossier: manila plates with paper grain and a faint grid, a light grain over the whole page, a ruler-marked scrollbar with an oxblood thumb (end of `css/style.css`), a rubber stamp on work-in-progress cards, paper artwork with brass clips and registration marks on the Raxif page, and a redaction bar (`<span class="redact">`) that lifts once its line is on screen.
 
