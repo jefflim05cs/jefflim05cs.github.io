@@ -9,6 +9,7 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `works.html`: all projects as a list, one row each with its full card text
 - `work/`: one page per project with the full write-up, e.g. `work/raxif.html` (showcase layout, see below)
 - `blackvolt/privacy.html`: BlackVolt's privacy policy. The game and the App Store link to https://jefflim05cs.github.io/blackvolt/privacy, so never move it. The same words are in the game's repository; change both together, with the date
+- `blackvolt/support.html`: BlackVolt's support page: how to get in touch, report a bug, and common questions. The App Store will link to https://jefflim05cs.github.io/blackvolt/support, so never move it once it does
 - `css/style.css`: styles for every page. The palette, fonts and spacing are tokens at the top of the file. Section 20 holds the project showcase layout, section 21 the project bar.
 - `js/sigil.js`: generative hex sigils. The same seed always produces the same sigil.
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, project bar heights, screenshot carousel, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
