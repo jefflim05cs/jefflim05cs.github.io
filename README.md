@@ -15,7 +15,8 @@ A static site with no build step and no dependencies. Open `index.html` in a bro
 - `js/main.js`: intro sequence, scroll reveals, honeycomb, ticker, light/dark theme, project bar heights, screenshot carousel, full-size screenshot viewer. Shared by every page: each part only runs if its elements are on the page.
 - `js/motion.js`: the motion layer, loaded after `main.js` on every page. Headings decode from hex, reveals arrive in sequence, numbers count up (`<span class="count" data-to="700">700</span>`), project cards tilt with a cursor glow, the hero plate (or a project page's logo or hero artwork) leans toward the cursor, the hero plate pulses when clicked, the roadmap band's paper plane glides in along its flight path, and a custom hex cursor (dot plus trailing ring) reacts to links, text and clicks, with short labels such as OPEN and ENLARGE. The cursor only appears on mouse and trackpad devices. All of it is skipped for visitors who ask for reduced motion.
 - `assets/`: résumé PDF and project images (`mods/`, `raxif/`). `raxif/` holds the logo, the screenshots and the paper artwork for its page: `paper-r` (hero), `torn-pdf`, `paper-stack` and `paper-clip` (the carousel frame; the clip is cut out of the stack so it sits over the screenshot's corner) and `paper-plane`. All have transparent backgrounds, so they work in both themes.
-- `licenses/`: font licenses (SIL Open Font License 1.1)
+- `fonts/`: the site's own font files (WOFF2) with their licenses. The `@font-face` rules are at the top of `css/style.css`, and every page preloads Archivo and Space Mono Regular in its `<head>`. Never load fonts from Google Fonts or another outside host
+- `licenses/`: font licenses (SIL Open Font License 1.1) and how the font files were made
 
 When you change anything in `css/` or `js/`, bump the `?v=` code on its links in every page (`index.html`, `works.html`, `work/*.html`, `blackvolt/*.html`) so browsers fetch the new file.
 
@@ -53,4 +54,4 @@ Cream `#F7F3E3` · Brown `#2B2118` · Oxblood `#6F1A07` · Tan `#AF9164` · Gray
 The look is a classified dossier: manila plates with paper grain and a faint grid, a light grain over the whole page, a ruler-marked scrollbar with an oxblood thumb (end of `css/style.css`), a rubber stamp on work-in-progress cards, paper artwork with brass clips and registration marks on the Raxif page, and a redaction bar (`<span class="redact">`) that lifts once its line is on screen.
 
 ## Type
-Archivo (expanded width for headlines) and Space Mono, both under the SIL Open Font License 1.1. See `licenses/`.
+Archivo (expanded width for headlines) and Space Mono, both under the SIL Open Font License 1.1 and served from `fonts/`. The files hold Latin characters only (English and Western European languages) and no italics. See `licenses/README.md` to add more.
